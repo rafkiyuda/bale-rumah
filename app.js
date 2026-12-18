@@ -264,7 +264,7 @@
       };
       return `${topbar("Langkah Rumah")}
       <div class="scroll">
-        <div class="hero"><div class="eyebrow" style="color:var(--clay)">Kartu progres kamu</div><h1>${S.lr}% menuju rumah pertama</h1>
+        <div class="hero"><div class="eyebrow" style="color:var(--clay)">Kartu progres kamu</div><h1>${Math.round(S.lr)}% menuju rumah pertama</h1>
           <p>Langkah Rumah ikut naik tahap. Riwayat transaksi harianmu ikut dibawa sampai pengajuan KPR.</p></div>
         <div class="pad" style="margin:16px 0 18px"><div class="bar"><i style="width:${S.lr}%"></i></div></div>
         <div class="journey">${ORDER.map((x, i) => `<div class="jstep${x === k ? " now" : ""}${i > ki ? " locked" : ""}">
@@ -558,7 +558,7 @@
         <div class="amt">${rp(last.amount)} ke ${esc(last.merchant)}</div>
         <div class="gain">
           <div class="row"><span>Poin Rumah</span><b>+${last.pts} poin</b></div>
-          <div class="row"><span>Langkah Rumah</span><b>${S.lr}%${last.lrUp ? " ▲" : ""}</b></div>
+          <div class="row"><span>Langkah Rumah</span><b>${Math.round(S.lr)}%${last.lrUp ? " ▲" : ""}</b></div>
           <div class="row"><span>Misi hari ini</span><b>${last.mission}</b></div>
         </div>
         <p style="font-size:13px;opacity:.75;margin:18px 30px 0;line-height:1.5">Transaksi harian yang sama, tapi ujungnya rumah pertama.</p>

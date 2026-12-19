@@ -44,7 +44,7 @@
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   /* House-shaped progress: the signature element of the prototype */
-  function house(pct, {size = 88, fill = "#D9643A", stroke = "#12343B", bg = "#EADFCF"} = {}) {
+  function house(pct, {size = 88, fill = "#E8131B", stroke = "#1B2333", bg = "#E4E8F0"} = {}) {
     const p = clamp(pct, 0, 100);
     const id = "h" + Math.random().toString(36).slice(2, 8);
     const y = 92 - (p / 100) * 62;
@@ -138,8 +138,8 @@
   /* ---------- shared pieces ---------- */
   const topbar = (title, right = "") => `<header class="topbar"><button class="icon-btn" data-back aria-label="Kembali">${I.back}</button><h2>${title}</h2>${right}</header>`;
   const nav = active => `<nav class="nav" aria-label="Menu utama">
-      <button data-go="home" class="${active === "home" ? "on" : ""}">${I.home}<span>Beranda</span></button>
-      <button data-go="journey" class="${active === "journey" ? "on" : ""}">${I.steps}<span>Langkah Rumah</span></button>
+      <button data-go="home" class="${active === "home" ? "on" : ""}">${I.grid}<span>Beranda</span></button>
+      <button data-go="journey" class="${active === "journey" ? "on" : ""}">${I.home}<span>RUMAH</span></button>
       <button data-go="qris" class="scan" aria-label="Bayar QRIS"><span class="ring">${I.scan}</span><span>QRIS</span></button>
       <button data-go="riwayat" class="${active === "riwayat" ? "on" : ""}">${I.list}<span>Riwayat</span></button>
       <button data-go="akun" class="${active === "akun" ? "on" : ""}">${I.user}<span>Akun</span></button>
@@ -149,25 +149,25 @@
 
   /* ---------- illustrations (orisinal, SVG) ---------- */
   const ART = [
-    `<svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="122" fill="#F5EEE4"/>
-      <rect x="86" y="56" width="108" height="176" rx="22" fill="#12343B"/><rect x="96" y="74" width="88" height="140" rx="12" fill="#FFFCF7"/>
-      <rect x="106" y="86" width="68" height="34" rx="9" fill="#F0BE4A"/><rect x="106" y="128" width="30" height="30" rx="8" fill="#DCEBE1"/><rect x="144" y="128" width="30" height="30" rx="8" fill="#F7DCCF"/>
-      <rect x="106" y="166" width="68" height="8" rx="4" fill="#EADFCF"/><rect x="106" y="180" width="46" height="8" rx="4" fill="#EADFCF"/>
-      <circle cx="210" cy="92" r="24" fill="#D9643A"/><path d="M200 92h20M210 82v20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="66" cy="182" r="18" fill="#5E8F73"/><path d="M58 182l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-    `<svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="122" fill="#FBEFCF"/>
-      <path d="M70 150 L140 92 L210 150 V214 a8 8 0 0 1-8 8 H78 a8 8 0 0 1-8-8 Z" fill="#FFFCF7" stroke="#12343B" stroke-width="7" stroke-linejoin="round"/>
+    `<svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="122" fill="#F3F5F9"/>
+      <rect x="86" y="56" width="108" height="176" rx="22" fill="#1B2333"/><rect x="96" y="74" width="88" height="140" rx="12" fill="#FFFFFF"/>
+      <rect x="106" y="86" width="68" height="34" rx="9" fill="#FFC83D"/><rect x="106" y="128" width="30" height="30" rx="8" fill="#DDF4EA"/><rect x="144" y="128" width="30" height="30" rx="8" fill="#FDE3E4"/>
+      <rect x="106" y="166" width="68" height="8" rx="4" fill="#E4E8F0"/><rect x="106" y="180" width="46" height="8" rx="4" fill="#E4E8F0"/>
+      <circle cx="210" cy="92" r="24" fill="#E8131B"/><path d="M200 92h20M210 82v20" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="66" cy="182" r="18" fill="#12A36B"/><path d="M58 182l6 6 11-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    `<svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="122" fill="#FFF4D6"/>
+      <path d="M70 150 L140 92 L210 150 V214 a8 8 0 0 1-8 8 H78 a8 8 0 0 1-8-8 Z" fill="#FFFFFF" stroke="#1B2333" stroke-width="7" stroke-linejoin="round"/>
       <clipPath id="oc"><path d="M70 150 L140 92 L210 150 V214 a8 8 0 0 1-8 8 H78 a8 8 0 0 1-8-8 Z"/></clipPath>
-      <rect x="60" y="168" width="160" height="70" fill="#D9643A" clip-path="url(#oc)"/>
-      <circle cx="88" cy="70" r="15" fill="#5E8F73"/><text x="88" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Jakarta">+12</text>
-      <circle cx="198" cy="58" r="18" fill="#12343B"/><text x="198" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#F0BE4A" font-family="Jakarta">+30</text>
-      <circle cx="226" cy="112" r="12" fill="#D9643A"/><text x="226" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Jakarta">+5</text></svg>`,
-    `<svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="122" fill="#DCEBE1"/>
-      <path d="M40 210 C 90 210, 80 150, 130 150 S 170 90, 240 80" fill="none" stroke="#12343B" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
+      <rect x="60" y="168" width="160" height="70" fill="#E8131B" clip-path="url(#oc)"/>
+      <circle cx="88" cy="70" r="15" fill="#12A36B"/><text x="88" y="75" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Jakarta">+12</text>
+      <circle cx="198" cy="58" r="18" fill="#1B2333"/><text x="198" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#FFC83D" font-family="Jakarta">+30</text>
+      <circle cx="226" cy="112" r="12" fill="#E8131B"/><text x="226" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" font-family="Jakarta">+5</text></svg>`,
+    `<svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="122" fill="#DDF4EA"/>
+      <path d="M40 210 C 90 210, 80 150, 130 150 S 170 90, 240 80" fill="none" stroke="#1B2333" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>
       ${["R", "U", "M", "A", "H"].map((l, i) => {
         const pts = [[40, 210], [96, 186], [138, 148], [186, 104], [240, 80]][i];
-        const col = ["#5E8F73", "#3B7F95", "#F0BE4A", "#D9643A", "#7A5A9A"][i];
-        return `<circle cx="${pts[0]}" cy="${pts[1]}" r="20" fill="${col}" stroke="#FFFCF7" stroke-width="4"/><text x="${pts[0]}" y="${pts[1] + 6}" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="18" fill="#fff">${l}</text>`;
+        const col = ["#12A36B", "#0057FF", "#FFC83D", "#E8131B", "#6B4BD6"][i];
+        return `<circle cx="${pts[0]}" cy="${pts[1]}" r="20" fill="${col}" stroke="#FFFFFF" stroke-width="4"/><text x="${pts[0]}" y="${pts[1] + 6}" text-anchor="middle" font-family="Jakarta" font-weight="700" font-size="18" fill="#fff">${l}</text>`;
       }).join("")}</svg>`
   ];
   const ONB = [
@@ -179,11 +179,9 @@
   /* ---------- screens ---------- */
   const SCREENS = {
     splash: () => `<div class="screen splash" style="position:static;flex:1">
-        <svg class="mark" viewBox="0 0 100 100"><path d="M14 46 L50 14 L86 46 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="none" stroke="#F5EEE4" stroke-width="6" stroke-linejoin="round"/>
-        <path class="fill" d="M14 66 H86 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="#D9643A" style="stroke:none"/></svg>
-        <div class="wordmark">rumah<i>.</i></div>
-        <div class="tag">Dari rekening pertama, sampai rumah pertama.</div>
-        <div class="credit"><img src="assets/bale-logo-konsep.png" alt="logo balé by BTN"><span>Konsep program untuk balé by BTN<br>oleh tim peserta MIST</span></div>
+        <img class="splash-logo" src="assets/bale-logo-konsep.png" alt="logo balé by BTN">
+        <div class="tag">Prototipe fitur RUMAH balé</div>
+        <div class="credit"><span>Konsep tim peserta MIST, <b>bukan aplikasi resmi</b></span></div>
       </div>`,
 
     onb: () => {
@@ -201,7 +199,7 @@
 
     login: () => `<div class="screen login" style="position:static;flex:1">
         <div class="login-head">
-          <svg viewBox="0 0 100 100" width="44" height="44"><path d="M14 46 L50 14 L86 46 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="none" stroke="#F5EEE4" stroke-width="7" stroke-linejoin="round"/><path d="M14 66 H86 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="#D9643A"/></svg>
+          <img class="lg" src="assets/bale-logo-konsep.png" alt="logo balé by BTN">
           <h1>Masuk ke mode demo</h1>
           <p>Pilih satu profil contoh. Tiap profil ada di tahap RUMAH yang berbeda.</p>
         </div>
@@ -212,7 +210,7 @@
           </div>
           <p class="login-safe">${I.shield.replace("<svg", '<svg width="13" height="13" style="vertical-align:-2px"')} Mode demo tidak meminta PIN, password, atau data pribadi, dan tidak terhubung ke rekening mana pun.</p>
           <button class="btn btn-clay" style="flex:none" data-act="login">Masuk sebagai demo</button>
-          <div class="login-foot"><img src="assets/bale-logo-konsep.png" alt="logo balé by BTN"><span>Konsep untuk balé by BTN · bukan aplikasi resmi</span></div>
+          <div class="login-foot"><span>Prototipe konsep tim MIST · bukan aplikasi resmi BTN</span></div>
         </div>
       </div>`,
 
@@ -221,6 +219,7 @@
       const feat = FEATURE_CARD[k]();
       return `<div class="scroll">
         <div class="home-head">
+          <div class="brand"><img src="assets/bale-logo-konsep.png" alt="logo balé by BTN"><span>Mode demo</span></div>
           <div class="hello">${av(k)}<span><small>Selamat ${greet()},</small><b>${p.first}</b></span>
             <button class="bell" data-act="notif" aria-label="Notifikasi">${I.bell}<i></i></button></div>
         </div>
@@ -229,12 +228,20 @@
           <div class="amt">${S.hide ? "Rp •••••••" : rp(S.balance)}</div>
           <div class="acct">Rekening contoh · 0000 0000 ${k}26</div>
           <div class="quick">
-            <button data-act="demo" data-t="Transfer">${'<span class="qi">' + I.send + "</span>"}Transfer</button>
-            <button data-act="demo" data-t="Top-up e-wallet">${'<span class="qi">' + I.wallet + "</span>"}Top-up</button>
-            <button data-go="tagihan">${'<span class="qi">' + I.bolt + "</span>"}Tagihan</button>
-            <button data-act="demo" data-t="Semua menu">${'<span class="qi">' + I.grid + "</span>"}Lainnya</button>
+            <button data-act="demo" data-t="Transfer"><span class="qi">${I.send}</span>Transfer</button>
+            <button data-go="tagihan"><span class="qi">${I.receipt}</span>Pembayaran</button>
+            <button data-act="demo" data-t="Pembelian"><span class="qi">${I.bolt}</span>Pembelian</button>
+            <button data-act="demo" data-t="Top-up e-wallet"><span class="qi">${I.wallet}</span>Top-up</button>
+            <button data-go="${p.feature}"><span class="qi red">${I.home}</span>RUMAH</button>
+            <button data-act="demo" data-t="Pinjaman dan KPR"><span class="qi">${I.key}</span>Pinjaman</button>
+            <button data-go="poin"><span class="qi">${I.star}</span>Poin</button>
+            <button data-act="demo" data-t="Semua menu"><span class="qi">${I.grid}</span>Lainnya</button>
           </div>
         </div>
+
+        <div class="pad" style="margin-top:16px"><button class="rumah-entry" data-go="journey">
+          <svg viewBox="0 0 100 100" width="46" height="46" style="flex:none"><path d="M14 46 L50 14 L86 46 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="#fff" stroke="#E8131B" stroke-width="7" stroke-linejoin="round"/><path d="M14 66 H86 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="#0057FF"/></svg>
+          <span><span class="tag">FITUR BARU</span><b>RUMAH balé</b><small>Dari rekening pertama, sampai rumah pertama</small></span>${I.chev}</button></div>
 
         <div class="sec-title"><h3>Langkah Rumah</h3><button data-go="journey">Lihat tahap</button></div>
         <div class="pad"><button class="card" style="width:100%;text-align:left" data-go="journey">
@@ -262,7 +269,7 @@
         A: "Kamu Bisa · Gaji Segini Bisa Rumah Apa? · Cek Siap KPR · Voucher Akad",
         H: "Rumah Saya · Sekalian di sini · Bantalan Cicilan"
       };
-      return `${topbar("Langkah Rumah")}
+      return `${topbar("RUMAH balé")}
       <div class="scroll">
         <div class="hero"><div class="eyebrow" style="color:var(--clay)">Kartu progres kamu</div><h1>${Math.round(S.lr)}% menuju rumah pertama</h1>
           <p>Langkah Rumah ikut naik tahap. Riwayat transaksi harianmu ikut dibawa sampai pengajuan KPR.</p></div>
@@ -314,7 +321,7 @@
         </div></div>
 
         <div class="sec-title"><h3>Kelas Rumah 30 Detik</h3><button data-act="demo" data-t="Kuis">Kuis</button></div>
-        <div class="hscroll">${[["Kenapa nabung di bank, bukan celengan?", "#5E8F73"], ["QRIS di kantin: aman nggak?", "#3B7F95"], ["Rumah pertama itu harganya berapa?", "#D9643A"]]
+        <div class="hscroll">${[["Kenapa nabung di bank, bukan celengan?", "#12A36B"], ["QRIS di kantin: aman nggak?", "#0057FF"], ["Rumah pertama itu harganya berapa?", "#E8131B"]]
           .map(([t, c]) => `<button class="promo" style="background:${c};color:#fff;flex-basis:170px;min-height:200px" data-act="demo" data-t="Video 30 detik">
             <span style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center">${I.play.replace("<svg", '<svg width="16" height="16"')}</span>
             <small style="font-size:14px;font-weight:700;opacity:1;margin-top:auto">${t}</small></button>`).join("")}</div>
@@ -493,7 +500,7 @@
 
         <div class="sec-title"><h3>Rumah Saya 90 Hari</h3><span class="chip st-H">Bulan ${S.rs90} dari 3</span></div>
         <div class="pad"><div class="card">
-          <div class="bar"><i style="width:${S.rs90 / 3 * 100}%;background:#7A5A9A"></i></div>
+          <div class="bar"><i style="width:${S.rs90 / 3 * 100}%;background:#6B4BD6"></i></div>
           <p style="font-size:12.5px;color:var(--ink-soft);margin-top:10px;line-height:1.45">Bayar dua tagihan rumah dari sini tiga bulan berturut-turut, dapat hadiah sekali di bulan ketiga.</p>
         </div></div>
 
@@ -505,7 +512,7 @@
 
         <div class="sec-title"><h3>Bantalan Cicilan</h3></div>
         <div class="pad"><div class="card" style="display:flex;gap:14px;align-items:center">
-          ${house(S.bantalan / 1120000 / 3 * 100, {size: 70, fill: "#7A5A9A"})}
+          ${house(S.bantalan / 1120000 / 3 * 100, {size: 70, fill: "#6B4BD6"})}
           <div><div style="font-weight:800;font-size:18px">${rp(S.bantalan)}</div>
           <small style="font-size:12px;color:var(--ink-soft);line-height:1.45;display:block">Tabungan biasa dari sisa Dana Siap Akad. Bisa ditarik kapan saja. Target tiga kali cicilan.</small></div>
         </div></div>
@@ -631,11 +638,11 @@
 
   function promosFor(k) {
     const all = {
-      R: [["Kuota buat yang rajin nabung", "Hadiah stempel ke-13 dan ke-26", "#5E8F73"], ["Kantin sekolahmu sudah bisa QRIS", "Cek daftar Sekolah Juara", "#12343B"]],
-      U: [["Sewa segini, cicilan segitu", "Simulasi 30 detik", "#3B7F95"], ["Kampus Pass kuartal ini", "Benefit mitra bergilir", "#12343B"]],
-      M: [["Gajian? DP-mu nambah sendiri", "Atur sekali, jalan sendiri", "#D9643A"], ["Undian DP dibayarin", "Untuk penabung Dana Siap Akad aktif", "#12343B"]],
-      A: [["Kamu Bisa", "Nggak perlu nunggu mapan", "#D9643A"], ["Rumah Bareng Komunitas", "Kelas KPR bareng teman kantor", "#12343B"]],
-      H: [["Sekalian di sini", "Semua tagihan rumah di satu tempat", "#7A5A9A"], ["Tabungan anak", "Mulai siklus baru dari Rintis", "#12343B"]]
+      R: [["Kuota buat yang rajin nabung", "Hadiah stempel ke-13 dan ke-26", "#12A36B"], ["Kantin sekolahmu sudah bisa QRIS", "Cek daftar Sekolah Juara", "#1B2333"]],
+      U: [["Sewa segini, cicilan segitu", "Simulasi 30 detik", "#0057FF"], ["Kampus Pass kuartal ini", "Benefit mitra bergilir", "#1B2333"]],
+      M: [["Gajian? DP-mu nambah sendiri", "Atur sekali, jalan sendiri", "#E8131B"], ["Undian DP dibayarin", "Untuk penabung Dana Siap Akad aktif", "#1B2333"]],
+      A: [["Kamu Bisa", "Nggak perlu nunggu mapan", "#E8131B"], ["Rumah Bareng Komunitas", "Kelas KPR bareng teman kantor", "#1B2333"]],
+      H: [["Sekalian di sini", "Semua tagihan rumah di satu tempat", "#6B4BD6"], ["Tabungan anak", "Mulai siklus baru dari Rintis", "#1B2333"]]
     }[k];
     return all.map(([b, s, c]) => `<button class="promo" style="background:${c};color:#fff" data-act="demo" data-t="${esc(b)}"><b>${b}</b><small>${s}</small><span class="blob" style="background:#fff"></span></button>`).join("");
   }

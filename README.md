@@ -6,7 +6,7 @@ Prototipe yang bisa diklik untuk program RUMAH (Rintis, Upgrade, Menabung, Akad,
 
 - Tidak ada isian PIN, password, atau data pribadi. Masuk lewat tombol "Masuk sebagai demo".
 - Tidak ada form yang mengirim data, tidak ada analytics, tidak memakai kamera, tidak memanggil server. State hanya di memori tab.
-- Font Fraunces dan Plus Jakarta Sans (SIL Open Font License), disimpan lokal di `assets/fonts`.
+- Font Plus Jakarta Sans (SIL Open Font License), disimpan lokal di `assets/fonts`.
 
 ## Alur
 Splash → onboarding 3 layar → pilih profil demo (R, U, M, A, H) → beranda → Langkah Rumah, program tiap tahap, Poin Rumah, simulasi bayar QRIS, riwayat, akun.

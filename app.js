@@ -180,7 +180,7 @@
   const SCREENS = {
     splash: () => `<div class="screen splash" style="position:static;flex:1">
         <img class="splash-logo" src="assets/bale-logo-konsep.png" alt="logo balé by BTN">
-        <div class="tag">Prototipe fitur RUMAH balé</div>
+        <div class="tag">Konsep fitur RUMAH balé<br>di dalam aplikasi balé by BTN</div>
         <div class="credit"><span>Konsep tim peserta MIST, <b>bukan aplikasi resmi</b></span></div>
       </div>`,
 
@@ -201,7 +201,7 @@
         <div class="login-head">
           <img class="lg" src="assets/bale-logo-konsep.png" alt="logo balé by BTN">
           <h1>Masuk ke mode demo</h1>
-          <p>Pilih satu profil contoh. Tiap profil ada di tahap RUMAH yang berbeda.</p>
+          <p>RUMAH balé adalah konsep fitur di dalam aplikasi balé by BTN. Pilih satu profil contoh, tiap profil ada di tahap RUMAH yang berbeda.</p>
         </div>
         <div class="login-body">
           <div class="scroll" style="margin:0 -2px;padding:0 2px">
@@ -241,7 +241,7 @@
 
         <div class="pad" style="margin-top:16px"><button class="rumah-entry" data-go="journey">
           <svg viewBox="0 0 100 100" width="46" height="46" style="flex:none"><path d="M14 46 L50 14 L86 46 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="#fff" stroke="#E8131B" stroke-width="7" stroke-linejoin="round"/><path d="M14 66 H86 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="#0057FF"/></svg>
-          <span><span class="tag">FITUR BARU</span><b>RUMAH balé</b><small>Dari rekening pertama, sampai rumah pertama</small></span>${I.chev}</button></div>
+          <span><span class="tag">FITUR BARU</span><b>RUMAH balé</b><small>Fitur baru di balé by BTN: dari rekening pertama, sampai rumah pertama</small></span>${I.chev}</button></div>
 
         <div class="sec-title"><h3>Langkah Rumah</h3><button data-go="journey">Lihat tahap</button></div>
         <div class="pad"><button class="card" style="width:100%;text-align:left" data-go="journey">
@@ -723,7 +723,7 @@
     },
     siklus: () => sheet(`<h3>Bonus siklus</h3><p>Saat anak masuk usia sekolah, orang tua bisa membukakan tabungan pelajar dengan persetujuan orang tua. Anak lalu memulai tahap Rintis, dan siklus RUMAH berulang.</p><button class="btn btn-primary" style="width:100%;margin-top:16px" data-act="close-sheet">Oke</button>`),
     about: () => sheet(`<h3>Tentang prototipe ini</h3>
-      <p>Prototipe yang bisa diklik untuk program RUMAH: Rintis, Upgrade, Menabung, Akad, Huni, dan Harian Jadi Rumah. Dibuat tim peserta 23rd MIST IMCC FEB UI sebagai bahan paper.</p>
+      <p>Prototipe yang bisa diklik untuk RUMAH balé, konsep fitur di dalam aplikasi balé by BTN, dengan program Rintis, Upgrade, Menabung, Akad, Huni, dan Harian Jadi Rumah. Dibuat tim peserta 23rd MIST IMCC FEB UI sebagai bahan paper.</p>
       <p>Tampilan dibuat sendiri oleh tim dan bukan tampilan aplikasi resmi. Semua nama, saldo, rekening, dan angka adalah contoh. Program dan angka berstatus usulan tim dan perlu dikalibrasi.</p>
       <p>Prototipe tidak meminta atau menyimpan data apa pun, tidak memakai kamera, dan tidak terhubung ke server.</p>
       <button class="btn btn-primary" style="width:100%;margin-top:16px" data-act="close-sheet">Tutup</button>`),

@@ -656,7 +656,7 @@ button.mission{width:100%;text-align:left;background:none;border:0;font:inherit;
 .rm-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(19,35,60,.78);color:#fff;font-size:11px;padding:5px 12px;border-radius:14px;white-space:nowrap;pointer-events:none;animation:rmHint 2.4s ease-in-out infinite;transition:opacity .3s}
 .rm-hint.gone{opacity:0}
 @keyframes rmHint{0%,100%{transform:translateX(-50%)}30%{transform:translateX(-58%)}60%{transform:translateX(-42%)}}
-.rm-lockov{position:absolute;inset:0;background:rgba(19,35,60,.55);backdrop-filter:grayscale(1) blur(1.5px);-webkit-backdrop-filter:grayscale(1) blur(1.5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center;padding:0 22%}
+.rm-lockov{position:absolute;inset:0;z-index:1;background:rgba(19,35,60,.55);backdrop-filter:grayscale(1) blur(1.5px);-webkit-backdrop-filter:grayscale(1) blur(1.5px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;text-align:center;padding:0 22%}
 .rm-lockov span{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--navy);display:grid;place-items:center}
 .rm-lockov span svg{width:22px;height:22px}
 .rm-lockov b{font-size:14px;margin-top:4px}

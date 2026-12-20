@@ -1150,8 +1150,8 @@
       <div class="rm-world${an ? " build" : ""}">${img(view)}${an && from !== view ? img(from, " rm-old") : ""}
         <i class="rm-cloud" aria-hidden="true"></i><i class="rm-cloud b" aria-hidden="true"></i>
         ${deco}${coin}${fx}
-        ${locked ? `<div class="rm-lockov"><span>${G.lock}</span><b>${RM_NAMES[view][0].toUpperCase() + RM_NAMES[view].slice(1)}</b><small>Terbuka di stempel ke-${(view - 1) * 5 + 1}. ${(view - 1) * 5 + 1 - n} stempel lagi.</small></div>` : ""}
       </div></div>
+        ${locked ? `<div class="rm-lockov"><span>${G.lock}</span><b>${RM_NAMES[view][0].toUpperCase() + RM_NAMES[view].slice(1)}</b><small>Terbuka di stempel ke-${(view - 1) * 5 + 1}. ${(view - 1) * 5 + 1 - n} stempel lagi.</small></div>` : ""}
       <button class="rm-arr l" data-act="rm-step" data-d="-1" aria-label="Tahap sebelumnya"${view <= 0 ? " disabled" : ""}>${I.back}</button>
       <button class="rm-arr r" data-act="rm-step" data-d="1" aria-label="Tahap berikutnya"${view >= 5 ? " disabled" : ""}>${I.back}</button>
       ${S.rmPanned ? "" : `<span class="rm-hint">Geser gambarnya ke kiri dan kanan</span>`}`;

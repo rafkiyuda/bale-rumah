@@ -1073,7 +1073,9 @@
       bunga_asumsi_persen: r.bunga * 100, jenis: r.subsidi ? "subsidi" : "komersial", cicilan_per_bulan: Math.round(r.cicilan), rasio_cicilan_persen: Math.round(r.rasio * 100),
       harga_rumah_aman: Math.round(r.hargaMax), dana_awal: Math.round(r.danaAwal), dana_sudah_ada: Math.round(r.h.punya), saran_setoran: r.nabung, perkiraan_siap: r.siap,
       pendapatan_rata2_riwayat: Math.round(r.h.masuk), pengeluaran_rata2_riwayat: Math.round(r.h.keluar)};
-    fetch("api/asisten", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, context})})
+    const ctl = typeof AbortController === "function" ? new AbortController() : null;
+    if (ctl) setTimeout(() => ctl.abort(), 20000);
+    fetch("api/asisten", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, context}), signal: ctl ? ctl.signal : undefined})
       .then(res => res.ok ? res.json() : Promise.reject())
       .then(j => { if (!j || !j.answer) return Promise.reject(); msg.pending = false; msg.ai = j.answer; msg.src = "Dijawab Gemini · cek ulang angkanya"; render(false, true); scrollChat(); })
       .catch(lokal);

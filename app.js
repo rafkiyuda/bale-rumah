@@ -40,6 +40,11 @@
     inbox: sv('<path d="M4 13.5l2-8h12l2 8v5H4z"/><path d="M4 13.5h4.5l1 2h5l1-2H20M12 3.5v7M9.5 8l2.5 2.5L14.5 8"/>', 2),
     receipt: sv('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>', 2),
     event: sv('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h3"/>', 2),
+    sprout: sv('<path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/>', 2.1),
+    cap: sv('<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c3 2 8 2 11 0v-4.5M21.5 9.5v5"/>', 2),
+    coins: sv('<ellipse cx="12" cy="6" rx="6" ry="2.5"/><path d="M6 6v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V6M6 10v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4M6 14v4c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4"/>', 1.9),
+    sign: sv('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 16.5c1-1.5 2-1.5 2.5 0s1.5 1.5 2.5-.5"/>', 2),
+    door: sv('<path d="M6 21V4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21M3.5 21h17"/><circle cx="14.5" cy="12.5" r=".9"/>', 2.1),
     wallet: sv('<rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><path d="M16 13h2M3.5 10h17M7 6.5l8-3"/>', 2.2),
     coin: sv('<circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.5 0-2.6.8-2.6 2s1.1 1.6 2.6 2c1.6.4 2.8.9 2.8 2.2s-1.2 2.1-2.8 2.1c-1.2 0-2.2-.5-2.8-1.3M12 6.5v11"/>', 2),
     send: sv('<path d="M4 12l16-8-6 16-2.5-6.5z"/>', 2.2),
@@ -146,9 +151,11 @@
   const avatar = (k, size = 40) => isZ(k)
     ? `<img class="avimg" src="assets/fun/${AV[k]}.webp" alt="" style="width:${size}px;height:${size}px">`
     : `<span class="av" style="width:${size}px;height:${size}px">${PERSONAS[k].ini}</span>`;
-  const stageIcon = k => isZ(k)
+  /* ikon tahap: gambar fun untuk persona Gen Z dan di layar pilih profil; gaya balé biasa di dalam aplikasi untuk persona milenial */
+  const STAGE_GLYPH = {R: ["teal", "sprout"], U: ["blue", "cap"], M: ["purple", "coins"], A: ["pink", "sign"], H: ["amber", "door"]};
+  const stageIcon = (k, forceFun = false) => forceFun || isZ()
     ? `<span class="gico gfun" title="Tahap ${k}"><img src="assets/fun/tahap-${k.toLowerCase()}.webp" alt="${k}"></span>`
-    : `<span class="gico g-${STAGES[k].color === "amber" ? "amber" : "pink"}" title="Tahap ${k}">${k}</span>`;
+    : `<span class="gico g-${STAGE_GLYPH[k][0]}" title="Tahap ${k}" aria-label="${k}">${G[STAGE_GLYPH[k][1]]}</span>`;
 
   /* ---------- state (memori tab saja) ---------- */
   const S = {
@@ -1092,7 +1099,7 @@
   function loginSheet() {
     sheet(`<h3>Masuk ke mode demo</h3><p>Pilih satu profil contoh. Tiap profil ada di tahap RUMAH yang berbeda.</p>
       <div style="margin-top:14px">${ORDER.map(k => `<button class="persona${S.pick === k ? " on" : ""}" data-act="pick" data-k="${k}">
-        ${stageIcon(k)}<span><b>${PERSONAS[k].first} · ${STAGES[k].name}</b><small>${PERSONAS[k].desc}</small></span><span class="radio"></span></button>`).join("")}</div>
+        ${stageIcon(k, true)}<span><b>${PERSONAS[k].first} · ${STAGES[k].name}</b><small>${PERSONAS[k].desc}</small></span><span class="radio"></span></button>`).join("")}</div>
       <p class="safe">Mode demo tidak meminta PIN, password, atau data pribadi, dan tidak terhubung ke rekening mana pun.</p>
       <button class="btn btn-primary" data-act="login">Masuk sebagai demo</button>`);
   }
@@ -1137,7 +1144,6 @@
         <button data-go="misi26" data-switch="R">${stageIcon("R")}Misi 26 Hari</button>
         <button data-go="sewa" data-switch="U">${stageIcon("U")}Sewa ke Rumah</button>
         <button data-go="siapkpr" data-switch="M">${stageIcon("M")}Siap KPR</button>
-        <button data-go="gajisegini" data-switch="A">${stageIcon("A")}Gaji Segini</button>
         <button data-go="ceksiap" data-switch="A">${stageIcon("A")}Cek Siap KPR</button>
         <button data-go="rumahsaya" data-switch="H">${stageIcon("H")}Rumah Saya</button>
         <button data-go="gajisegini">${gi("purple", "calc")}Kalkulator</button>

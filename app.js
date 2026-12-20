@@ -167,7 +167,7 @@
   const S = {
     route: "splash", hist: [], persona: "M", pick: "M", onb: 0, hide: true, card: 0,
     balance: 0, points: 0, lr: 0,
-    stamps: 11, stampDay: 14, stampToday: false,
+    stamps: 11, stampDay: 14, stampToday: false, decor: {surat: 1}, rmView: null, rmPan: null, rmAnim: null, rmPanned: false,
     dana: 7420000, danaTarget: 12000000, kunci: 7,
     auto: {gajian: true, dana: true, tagihan: false},
     episodes: 3, sewa: 1100000, gaji: 5800000,
@@ -269,6 +269,7 @@
   }
   function go(r, {replace = false, back = false} = {}) {
     if (!back && !replace && S.route !== r) S.hist.push(S.route);
+    if (r === "misi26" && S.route !== r) S.rmView = null;
     S.route = r; closeSheet(); render(back);
   }
   function goBack() { S.route = S.hist.pop() || "home"; render(true); }
@@ -278,6 +279,7 @@
     app.innerHTML = `<section class="screen${back ? " back" : ""}${keepScroll ? " still" : ""}" data-route="${S.route}">${fn()}</section>`;
     const sc = app.querySelector(".scroll"); if (sc) sc.scrollTop = keepScroll ? y : 0;
     if (keepScroll) app.querySelector(".screen").style.animation = "none";
+    if (S.route === "misi26") initRm();
     if (S.route === "splash") setTimeout(() => S.route === "splash" && go("onb", {replace: true}), 2300);
     const cards = app.querySelector(".cards");
     if (cards) {
@@ -584,18 +586,19 @@
       <div class="scroll">
         ${lead("Sekolah Juara", "Bangun rumahmu, satu stempel sehari", "Nabung mulai Rp1.000 sehari dapat satu stempel. Tiap stempel menambah satu bagian rumah. Ada 30 hari, jadi boleh bolong 4 hari.", stageChip("R"))}
         <div class="pad" style="margin-top:16px"><div class="card rm-card" data-tour="stempel">
-          <div class="rm-scene">${rumahScene(S.stamps)}
+          <div class="rm-wrap">${rumahScene(S.stamps, {live: true, anim: true})}
             <div class="rm-hud"><span class="rm-count"><i>${S.stamps}</i>/26 stempel</span><span class="rm-day">Hari ${S.stampDay} dari 30 · sisa ${left} hari</span></div>
           </div>
-          <div class="rm-now"><b>${S.stamps >= 26 ? "Rumahmu sudah jadi!" : `Sedang membangun: ${lv[0]}`}</b><small>${S.stamps >= 26 ? "Hadiah utama siap diambil." : `${lv[2] - S.stamps + 1} stempel lagi sampai ${lv[0].toLowerCase()} selesai.`}</small></div>
+          <div class="rm-now">${S.rmView != null && S.rmView !== rmIdx(S.stamps) ? `<b>Pratinjau tahap ${RM_NAMES[S.rmView]}</b><small>${S.rmView < rmIdx(S.stamps) ? "Tahap ini sudah kamu lewati." : "Kumpulkan stempel untuk membuka tahap ini."} <button class="linkbtn" data-act="rm-home">Lihat rumahku</button></small></div><div hidden>` : ""}<b>${S.stamps >= 26 ? "Rumahmu sudah jadi!" : `Sedang membangun: ${lv[0]}`}</b><small>${S.stamps >= 26 ? "Hadiah utama siap diambil." : `${lv[2] - S.stamps + 1} stempel lagi sampai ${lv[0].toLowerCase()} selesai. Hiasan rumah terbuka tiap beberapa stempel, ketuk untuk memasangnya.`}</small></div>
           <div class="rm-levels">${LEVELS.map(([t, a, b, g], i) => {
             const got = clamp(S.stamps - a + 1, 0, b - a + 1), tot = b - a + 1, done = got === tot, locked = S.stamps < a - 1 && !done, now = !done && !locked;
             const gift = [1, 13, 26].filter(x => x >= a && x <= b)[0];
-            return `<div class="rm-lv${done ? " done" : ""}${locked ? " locked" : ""}${now ? " now" : ""}">
+            const viewing = S.rmView === i + 1;
+            return `<button class="rm-lv${done ? " done" : ""}${locked ? " locked" : ""}${now ? " now" : ""}${viewing ? " view" : ""}" data-act="rm-view" data-i="${i + 1}" aria-label="Lihat tahap ${t}">
               <div class="rm-ic">${locked ? G.lock : done ? G.check : G[g]}</div>
               <b>${i + 1}. ${t}</b>
               <div class="rm-dots">${Array.from({length: tot}, (_, j) => `<i class="${j < got ? "on" : ""}${gift === a + j ? " g" : ""}"></i>`).join("")}</div>
-              <small>${locked ? "Terkunci" : `${got}/${tot}`}</small></div>`;
+              <small>${locked ? "Terkunci" : `${got}/${tot}`}</small></button>`;
           }).join("")}</div>
           <div style="margin-top:16px">${S.stampToday ? `<button class="btn btn-line" disabled style="opacity:.7">Stempel hari ini sudah dapat</button>`
               : `<button class="btn btn-primary" data-act="nabung-pilih">Nabung hari ini, dapat stempel</button>`}</div>
@@ -1118,18 +1121,70 @@
   const LEVELS = [["Fondasi", 1, 5, "layers"], ["Dinding", 6, 10, "brick"], ["Atap", 11, 15, "roof"], ["Pintu dan jendela", 16, 20, "door"], ["Taman", 21, 26, "sprout"]];
   const levelOf = n => LEVELS.find(l => n + 1 <= l[2]) || LEVELS[LEVELS.length - 1];
   /* rumah misi: digambar bertahap sesuai jumlah stempel (0 sampai 26) */
-  function rumahScene(n) {
-    const lv = n <= 0 ? 0 : Math.min(5, Math.ceil(n / 5)), name = ["tanah kosong", "fondasi", "dinding", "atap", "pintu dan jendela", "rumah jadi dengan taman"][lv];
-    return `<img class="rm-svg" src="assets/fun/misi-rumah-${lv}.webp" alt="Rumah misi tahap ${name}, ${n} dari 26 stempel" width="1000" height="600">`;
+  const RM_NAMES = ["tanah kosong", "fondasi", "dinding", "atap", "pintu dan jendela", "rumah jadi dengan taman"];
+  const rmIdx = n => n <= 0 ? 0 : Math.min(5, Math.ceil(n / 5));
+  /* hiasan rumah: terbuka di stempel tertentu, lalu bisa dipasang */
+  const DECOR = [
+    {k: "surat", t: "Kotak surat", need: 3, x: 27, y: 80, svg: '<rect x="27" y="30" width="6" height="34" rx="2" fill="#8B5A2B"/><rect x="12" y="12" width="36" height="24" rx="10" fill="#E5484D"/><rect x="12" y="24" width="36" height="12" fill="#C9363B"/><rect x="44" y="8" width="4" height="16" fill="#4F5D73"/><rect x="44" y="8" width="12" height="7" rx="1.5" fill="#FFD45E"/>'},
+    {k: "bunga", t: "Pot bunga", need: 8, x: 38, y: 76, svg: '<g fill="#3FAE5C"><ellipse cx="22" cy="26" rx="5" ry="11" transform="rotate(-25 22 26)"/><ellipse cx="38" cy="26" rx="5" ry="11" transform="rotate(25 38 26)"/></g><circle cx="18" cy="16" r="7" fill="#FF6FA3"/><circle cx="42" cy="16" r="7" fill="#FFD45E"/><circle cx="30" cy="10" r="8" fill="#FF8FB8"/><circle cx="30" cy="10" r="3" fill="#FFD45E"/><path d="M14 34h32l-5 26H19z" fill="#D9774B"/><rect x="12" y="32" width="36" height="7" rx="3" fill="#E98A5E"/>'},
+    {k: "lampu", t: "Lampu taman", need: 12, x: 63, y: 78, svg: '<circle cx="30" cy="14" r="14" fill="#FFE58A" opacity=".55"/><rect x="22" y="6" width="16" height="16" rx="4" fill="#FFF3B0" stroke="#3A4556" stroke-width="3"/><rect x="27" y="22" width="6" height="36" fill="#3A4556"/><rect x="20" y="56" width="20" height="6" rx="2" fill="#3A4556"/>'},
+    {k: "kucing", t: "Kucing peliharaan", need: 16, x: 71, y: 84, svg: '<path d="M44 52c10-2 12-14 6-18" stroke="#F0913A" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="46" rx="15" ry="14" fill="#F5A04A"/><circle cx="30" cy="26" r="12" fill="#F5A04A"/><path d="M19 20l2-11 8 7zM41 20l-2-11-8 7z" fill="#F5A04A"/><circle cx="25.5" cy="26" r="2" fill="#2B2B2B"/><circle cx="34.5" cy="26" r="2" fill="#2B2B2B"/><path d="M28 31q2 2 4 0" stroke="#2B2B2B" stroke-width="1.5" fill="none"/><ellipse cx="30" cy="50" rx="8" ry="8" fill="#FFE1C0"/>'},
+    {k: "sepeda", t: "Sepeda", need: 20, x: 85, y: 76, svg: '<g fill="none" stroke="#2B2B2B" stroke-width="4"><circle cx="14" cy="44" r="11"/><circle cx="46" cy="44" r="11"/></g><g fill="none" stroke="#2E7BFF" stroke-width="4" stroke-linecap="round"><path d="M14 44l10-18h18l4 18M24 26l8 18 10-18M32 44h-18"/><path d="M38 18h8M22 22h8"/></g>'},
+    {k: "ayunan", t: "Ayunan", need: 24, x: 13, y: 70, svg: '<g stroke="#8B5A2B" stroke-width="5" stroke-linecap="round"><path d="M8 62L18 8M52 62L42 8M14 10h32"/></g><g stroke="#4F5D73" stroke-width="2"><path d="M24 10v34M36 10v34"/></g><rect x="20" y="42" width="20" height="6" rx="2" fill="#E5484D"/>'}
+  ];
+  const decorSvg = d => `<svg viewBox="0 0 60 64" aria-hidden="true">${d.svg}</svg>`;
+  /* rumah misi: n stempel. opt.live = kartu utama yang bisa digeser dan diketuk; opt.anim = mainkan animasi bangun */
+  function rumahScene(n, opt = {}) {
+    const cur = rmIdx(n), view = opt.live && S.rmView != null ? S.rmView : cur, locked = view > cur;
+    const an = opt.anim && S.rmAnim, from = an ? S.rmAnim.from : view;
+    const img = (i, cls = "") => `<img class="rm-img${cls}" src="assets/fun/misi-rumah-${i}.webp" alt="${cls ? "" : `Rumah misi tahap ${RM_NAMES[i]}, ${n} dari 26 stempel`}" width="1000" height="600"${cls ? ' aria-hidden="true"' : ""}>`;
+    const fx = an ? `<div class="rm-fx" aria-hidden="true">${Array.from({length: 6}, (_, i) => `<i class="dust" style="left:${30 + i * 8}%;animation-delay:${i * 60}ms"></i>`).join("")}${Array.from({length: 16}, (_, i) => `<i class="conf" style="left:${6 + i * 6}%;background:${["#FF6FA3", "#FFD45E", "#2E7BFF", "#0BBF9C"][i % 4]};animation-delay:${(i % 5) * 90}ms"></i>`).join("")}<b class="plus">+1 stempel</b></div>` : "";
+    if (!opt.live) return `<div class="rm-pic${an ? " build" : ""}">${img(view)}${an && from !== view ? img(from, " rm-old") : ""}${fx}</div>`;
+    const deco = locked || view !== cur ? "" : DECOR.map((d, i) => {
+      const placed = S.decor[d.k], open = n >= d.need;
+      return `<button class="rm-deco${placed ? " placed" : open ? " ready" : " lock"}" style="left:${d.x}%;top:${d.y}%" data-act="rm-deco" data-i="${i}" aria-label="${d.t}${placed ? "" : open ? ", siap dipasang" : `, terkunci sampai stempel ke-${d.need}`}">
+        ${placed ? decorSvg(d) : open ? `<span class="rm-box">${G.sprout || ""}<em>Pasang</em></span>` : `<span class="rm-lockp">${G.lock}<em>${d.need}</em></span>`}</button>`;
+    }).join("");
+    const coin = !locked && view === cur && !S.stampToday && n < 26 ? `<button class="rm-coin" data-act="nabung-pilih" aria-label="Nabung hari ini"><span>+1</span><small>Ketuk buat nabung</small></button>` : "";
+    return `<div class="rm-scene">
+      <div class="rm-world${an ? " build" : ""}">${img(view)}${an && from !== view ? img(from, " rm-old") : ""}
+        <i class="rm-cloud" aria-hidden="true"></i><i class="rm-cloud b" aria-hidden="true"></i>
+        ${deco}${coin}${fx}
+        ${locked ? `<div class="rm-lockov"><span>${G.lock}</span><b>${RM_NAMES[view][0].toUpperCase() + RM_NAMES[view].slice(1)}</b><small>Terbuka di stempel ke-${(view - 1) * 5 + 1}. ${(view - 1) * 5 + 1 - n} stempel lagi.</small></div>` : ""}
+      </div>
+      <button class="rm-arr l" data-act="rm-step" data-d="-1" aria-label="Tahap sebelumnya"${view <= 0 ? " disabled" : ""}>${I.back}</button>
+      <button class="rm-arr r" data-act="rm-step" data-d="1" aria-label="Tahap berikutnya"${view >= 5 ? " disabled" : ""}>${I.back}</button>
+      ${S.rmPanned ? "" : `<span class="rm-hint">Geser gambarnya ke kiri dan kanan</span>`}
+    </div>`;
+  }
+  function initRm() {
+    const sc = app.querySelector(".rm-scene"); if (!sc) return;
+    const max = () => sc.scrollWidth - sc.clientWidth;
+    sc.scrollLeft = S.rmPan != null ? S.rmPan : max() / 2;
+    let down = null, moved = false;
+    sc.addEventListener("scroll", () => {
+      S.rmPan = sc.scrollLeft;
+      if (!S.rmPanned && Math.abs(sc.scrollLeft - max() / 2) > 12) { S.rmPanned = true; const h = sc.querySelector(".rm-hint"); if (h) h.classList.add("gone"); }
+    }, {passive: true});
+    sc.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = {x: e.clientX, l: sc.scrollLeft}; moved = false; });
+    sc.addEventListener("pointermove", e => {
+      if (!down) return; const dx = e.clientX - down.x;
+      if (Math.abs(dx) > 4) { moved = true; sc.classList.add("drag"); sc.scrollLeft = down.l - dx; }
+    });
+    const up = () => { down = null; sc.classList.remove("drag"); };
+    sc.addEventListener("pointerup", up); sc.addEventListener("pointerleave", up);
+    sc.addEventListener("click", e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    if (S.rmAnim) setTimeout(() => { S.rmAnim = null; }, 50);
   }
   function giveStamp(v, label) {
+    S.rmAnim = {from: rmIdx(S.stamps)}; S.rmView = null;
     S.stamps = Math.min(26, S.stamps + 1); S.stampToday = true; S.balance -= v; S.points += 5; S.lr = Math.min(100, S.lr + 1);
     S.tx.unshift({t: label, d: "Baru saja", a: -v, p: 5});
   }
   function stampSheet(v, how) {
     const gift = {1: "Kuota internet 5 GB", 13: "Voucher makan dan minum", 26: "Hadiah utama"}[S.stamps];
     const lvDone = LEVELS.find(l => l[2] === S.stamps), lvNow = levelOf(S.stamps - 1);
-    sheet(`<div class="stamp-won"><div class="rm-mini">${rumahScene(S.stamps)}<div class="stamp-big">${S.stamps}</div></div>
+    sheet(`<div class="stamp-won"><div class="rm-mini">${rumahScene(S.stamps, {anim: true})}<div class="stamp-big">${S.stamps}</div></div>
       <h3>${lvDone ? `${lvDone[0]} selesai!` : `Stempel ke-${S.stamps}, ${lvNow[0].toLowerCase()} bertambah`}</h3>
       <p>Stempel ke-${S.stamps} dari 26. ${rp(v)} ${how} masuk ke tabungan Misi 26 Hari, +5 Poin Rumah.</p>
       ${gift ? `<div class="sw-verdict ok">${G.check}<span><b>Hadiah terbuka:</b> ${gift}</span></div>` : `<p class="muted-s">${26 - S.stamps} stempel lagi menuju hadiah utama. Besok bisa nabung lagi.</p>`}
@@ -1201,10 +1256,25 @@
       <div class="mission">${asset("m-poin")}<span><b>+30 Poin Rumah</b><small>Misi QRIS minggu ini hampir selesai.</small></span></div>
       <div class="mission">${gi("amber", "!")}<span><b>Ini prototipe</b><small>Notifikasi di sini contoh, tidak ada yang dikirim.</small></span></div>`),
     "close-sheet": () => closeSheet(),
+    "rm-view": el => { const i = +el.dataset.i; S.rmView = S.rmView === i || i === rmIdx(S.stamps) ? null : i; render(false, true); },
+    "rm-step": el => { const i = clamp((S.rmView != null ? S.rmView : rmIdx(S.stamps)) + +el.dataset.d, 0, 5); S.rmView = i === rmIdx(S.stamps) ? null : i; render(false, true); },
+    "rm-home": () => { S.rmView = null; render(false, true); },
+    "rm-deco": el => {
+      const d = DECOR[+el.dataset.i];
+      if (S.decor[d.k]) return toast(`${d.t} sudah terpasang di rumahmu`);
+      if (S.stamps < d.need) return sheet(`<div class="rm-need"><span class="rm-need-ic">${G.lock}</span><h3>Stempelnya belum cukup</h3>
+        <div class="rm-need-it">${decorSvg(d)}</div>
+        <p><b>${d.t}</b> terbuka di stempel ke-${d.need}. Kamu butuh ${d.need - S.stamps} stempel lagi.</p>
+        <p class="muted-s">Nabung mulai Rp1.000 sehari buat dapat stempel.</p>
+        ${S.stampToday ? `<button class="btn btn-line" data-act="close-sheet">Oke, besok nabung lagi</button>` : `<button class="btn btn-primary" data-act="nabung-pilih">Nabung sekarang</button>`}</div>`);
+      S.decor[d.k] = true; S.points += 2; render(false, true);
+      const b = app.querySelectorAll(".rm-deco")[+el.dataset.i]; if (b) b.classList.add("pop");
+      toast(`${d.t} terpasang · +2 Poin Rumah`);
+    },
     stamp: el => {
       const v = +(el && el.dataset.v) || 1000;
       giveStamp(v, "Nabung Misi 26 Hari");
-      render(false, true); stampSheet(v, "dari saldo");
+      stampSheet(v, "dari saldo"); S.rmAnim = null; render(false, true);
     },
     "nabung-pilih": () => sheet(`<h3>Nabung hari ini</h3><p>Pilih cara nabung. Minimal Rp1.000 sudah dapat satu stempel.</p>
       <button class="row-btn" data-act="nabung-qris"><img class="ai" src="assets/kit/n-qris.png" alt=""><span><b>Jajan pakai QRIS + sisihkan Rp1.000</b><small>Bayar di kantin, sekalian nabung. Paling sering dipakai.</small></span>${I.chev}</button>

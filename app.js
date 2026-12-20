@@ -1119,34 +1119,8 @@
   const levelOf = n => LEVELS.find(l => n + 1 <= l[2]) || LEVELS[LEVELS.length - 1];
   /* rumah misi: digambar bertahap sesuai jumlah stempel (0 sampai 26) */
   function rumahScene(n) {
-    const id = nid("rm"), f = (a, b) => clamp((n - a + 1) / (b - a + 1), 0, 1);
-    const fd = f(1, 5), wl = f(6, 10), rf = f(11, 15), paint = n >= 20, garden = n >= 21;
-    const wallTop = 152 - 72 * wl, wallFill = paint ? "#FFE3B8" : "#C9CFD8";
-    return `<svg class="rm-svg" viewBox="0 0 320 190" role="img" aria-label="Rumah misi, ${n} dari 26 stempel">
-      <defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${n >= 26 ? "#7EC8FF" : "#A9D6F5"}"/><stop offset="1" stop-color="#E8F5FF"/></linearGradient>
-        <clipPath id="${id}r"><rect x="70" y="10" width="${180 * rf}" height="80"/></clipPath></defs>
-      <rect width="320" height="190" fill="url(#${id}s)"/>
-      <circle cx="268" cy="34" r="${n >= 26 ? 20 : 15}" fill="#FFD45E"/>
-      <g fill="#fff" opacity=".9"><ellipse cx="60" cy="36" rx="22" ry="9"/><ellipse cx="78" cy="30" rx="16" ry="10"/><ellipse cx="200" cy="22" rx="18" ry="7"/></g>
-      <rect y="152" width="320" height="38" fill="${garden ? "#7BCB6A" : "#C9A97A"}"/>
-      ${garden ? "" : `<g stroke="#8E7148" stroke-width="2" stroke-linecap="round"><path d="M20 170l4-7M30 172l2-8M290 168l-3-7M300 172l3-8M150 182l2-6"/></g><ellipse cx="40" cy="160" rx="16" ry="5" fill="#A58A61"/>`}
-      ${n === 0 ? `<g><rect x="138" y="120" width="44" height="26" rx="3" fill="#fff" stroke="#C9CFD8" stroke-width="2"/><text x="160" y="137" text-anchor="middle" font-size="9" font-weight="700" fill="#8C99AD">TANAH KOSONG</text><rect x="158" y="146" width="4" height="8" fill="#8C99AD"/></g>` : ""}
-      ${fd ? `<rect x="${160 - 82 * fd}" y="148" width="${164 * fd}" height="8" rx="2" fill="#9AA5B4"/>` : ""}
-      ${wl ? `<rect x="92" y="${wallTop}" width="136" height="${152 - wallTop}" fill="${wallFill}"/>
-        ${paint ? "" : `<g stroke="#B3BAC5" stroke-width="1.2">${Array.from({length: Math.floor((152 - wallTop) / 12)}, (_, i) => `<path d="M92 ${152 - 12 * (i + 1)}h136"/>`).join("")}</g>`}` : ""}
-      ${n >= 6 && n < 16 ? `<g stroke="#E0A23B" stroke-width="3"><path d="M84 152V60M236 152V60M84 100h152M84 70h152"/></g>` : ""}
-      ${rf ? `<polygon points="76,82 160,30 244,82" fill="none" stroke="#E5484D" stroke-width="2" stroke-dasharray="5 4" opacity=".5"/>
-        <polygon points="76,82 160,30 244,82" fill="#E5484D" clip-path="url(#${id}r)"/>` : ""}
-      ${n >= 16 ? `<rect x="146" y="110" width="28" height="42" rx="3" fill="#8B5A2B"/><circle cx="168" cy="132" r="2" fill="#FFD45E"/>` : ""}
-      ${n >= 17 ? `<rect x="104" y="104" width="30" height="24" rx="3" fill="${n >= 19 ? "#FFE58A" : "#BFE3FF"}" stroke="#fff" stroke-width="3"/>` : ""}
-      ${n >= 18 ? `<rect x="186" y="104" width="30" height="24" rx="3" fill="${n >= 19 ? "#FFE58A" : "#BFE3FF"}" stroke="#fff" stroke-width="3"/>` : ""}
-      ${n >= 21 ? `<g stroke="#fff" stroke-width="3">${Array.from({length: 7}, (_, i) => `<path d="M${18 + i * 9} 150v-16"/>`).join("")}${Array.from({length: 7}, (_, i) => `<path d="M${246 + i * 9} 150v-16"/>`).join("")}<path d="M16 140h56M244 140h58"/></g>` : ""}
-      ${n >= 22 ? `<rect x="262" y="104" width="6" height="36" fill="#8B5A2B"/><circle cx="265" cy="98" r="18" fill="#3FAE5C"/>` : ""}
-      ${n >= 23 ? `<g>${[110, 122, 198, 210].map((x, i) => `<circle cx="${x}" cy="152" r="4" fill="${["#FF6FA3", "#FFD45E", "#B271FF", "#FF6FA3"][i]}"/>`).join("")}</g>` : ""}
-      ${n >= 24 ? `<rect x="58" y="112" width="3" height="40" fill="#4F5D73"/><circle cx="59.5" cy="110" r="5" fill="#FFE58A"/>` : ""}
-      ${n >= 25 ? `<polygon points="146,152 174,152 190,190 130,190" fill="#E8D9BC"/>` : ""}
-      ${n >= 26 ? `<g>${Array.from({length: 14}, (_, i) => `<rect x="${20 + i * 21}" y="${12 + (i % 4) * 9}" width="5" height="8" rx="1" fill="${["#FF6FA3", "#FFD45E", "#2E7BFF", "#0BBF9C"][i % 4]}" transform="rotate(${i * 25} ${22 + i * 21} ${16 + (i % 4) * 9})"/>`).join("")}</g><path d="M160 30v-18" stroke="#4F5D73" stroke-width="2"/><path d="M160 12h16l-5 5 5 5h-16z" fill="#E5484D"/>` : ""}
-    </svg>`;
+    const lv = n <= 0 ? 0 : Math.min(5, Math.ceil(n / 5)), name = ["tanah kosong", "fondasi", "dinding", "atap", "pintu dan jendela", "rumah jadi dengan taman"][lv];
+    return `<img class="rm-svg" src="assets/fun/misi-rumah-${lv}.webp" alt="Rumah misi tahap ${name}, ${n} dari 26 stempel" width="1000" height="600">`;
   }
   function giveStamp(v, label) {
     S.stamps = Math.min(26, S.stamps + 1); S.stampToday = true; S.balance -= v; S.points += 5; S.lr = Math.min(100, S.lr + 1);

@@ -120,7 +120,8 @@
     A: {first: "Bima", full: "BIMA ADITYA NUGRAHA", ini: "BA", desc: "27 tahun, siap ajukan KPR", acct: "0000-2026-0004-4", balance: 6730000, lr: 78, points: 2410, feature: "ceksiap", income: 8200000},
     H: {first: "Dimas", full: "DIMAS ARYA WIBOWO", ini: "DA", desc: "31 tahun, baru terima kunci", acct: "0000-2026-0005-5", balance: 3115000, lr: 100, points: 3050, feature: "rumahsaya", income: 9500000}
   };
-  const stageIcon = k => `<span class="gico g-${STAGES[k].color}">${k}</span>`;
+  const fun = (n, cls = "fi") => `<img class="${cls}" src="assets/fun/${n}.webp" alt="">`;
+  const stageIcon = k => `<span class="gico gfun" title="Tahap ${k}"><img src="assets/fun/tahap-${k.toLowerCase()}.webp" alt="${k}"></span>`;
 
   /* ---------- state (memori tab saja) ---------- */
   const S = {
@@ -209,25 +210,7 @@
     {e: "Harian Jadi Rumah", h: "Transaksi yang sama, ujungnya rumah pertama.", p: "Tiap bayar QRIS dan tagihan menambah Poin Rumah. Poinnya bisa ditukar jadi tabungan untuk DP."},
     {e: "Fitur baru · RUMAH balé", h: "Dari rekening pertama, sampai rumah pertama.", p: "Lima tahap R, U, M, A, H yang ikut naik bersama hidupmu, dari jajan di kantin sampai serah terima kunci."}
   ];
-  const onbArt = i => {
-    if (i === 2) return `<img class="hero" src="assets/img/rumah-hero.webp" alt="">`;
-    if (i === 0) {
-      const ring = [["m-transfer", 0], ["m-pembayaran", 60], ["m-pembelian", 120], ["m-poin", 180], ["m-cardless", 240], ["m-lifestyle", 300]];
-      return `<div style="position:relative;width:250px;height:250px">
-        <div style="position:absolute;inset:36px;border-radius:50%;background:#EAF1FB"></div>
-        <div style="position:absolute;inset:66px;border-radius:50%;background:#fff;box-shadow:0 10px 30px -14px rgba(19,58,107,.4);display:grid;place-items:center"><img src="assets/kit/logo-bale.png" alt="" style="width:84px"></div>
-        ${ring.map(([n, a]) => { const r = a * Math.PI / 180; return `<img src="assets/kit/${n}.png" alt="" style="position:absolute;width:54px;height:54px;border-radius:50%;left:${98 + 98 * Math.cos(r)}px;top:${98 + 98 * Math.sin(r)}px;box-shadow:0 6px 14px -8px rgba(19,58,107,.5)">`; }).join("")}
-      </div>`;
-    }
-    return `<div style="position:relative;width:260px;height:250px">
-        <div style="position:absolute;left:20px;top:30px;width:200px;height:200px;border-radius:50%;background:#EAF1FB"></div>
-        <img src="assets/kit/n-qris.png" alt="" style="position:absolute;left:6px;top:120px;width:78px;height:78px;border-radius:50%;box-shadow:0 10px 20px -10px rgba(11,62,134,.6)">
-        <img src="assets/kit/m-pembayaran.png" alt="" style="position:absolute;left:36px;top:40px;width:56px;height:56px;border-radius:50%">
-        <svg viewBox="0 0 120 60" style="position:absolute;left:70px;top:96px;width:80px" aria-hidden="true"><path d="M4 40 C40 10 80 10 112 30" fill="none" stroke="#1E5BB4" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
-        <div style="position:absolute;right:6px;top:52px">${house(62, {size: 150})}</div>
-        <span class="chip st-M" style="position:absolute;right:30px;top:20px;font-size:12px">+30 Poin Rumah</span>
-      </div>`;
-  };
+  const onbArt = i => `<img class="hero onb-img" src="assets/fun/onb-${i + 1}.webp" alt="">`;
 
   /* ---------- kartu di beranda ---------- */
   function homeCards(k) {
@@ -389,14 +372,14 @@
             <div class="empty" style="margin-top:4px"><button data-act="demo" data-t="Tambah Transaksi Otomatis">Tambah Transaksi Otomatis</button></div>
           </div>
           <div class="wcard"><div class="menu">
-            <button data-act="demo" data-t="Transfer">${asset("m-transfer")}Transfer</button>
-            <button data-go="tagihan">${asset("m-pembayaran")}Pembayaran</button>
-            <button data-act="demo" data-t="Pembelian">${asset("m-pembelian")}Pembelian</button>
-            <button data-go="poin">${asset("m-poin")}Bale Poin</button>
-            <button data-act="demo" data-t="Cardless">${asset("m-cardless")}Cardless</button>
-            <button data-act="demo" data-t="Lifestyle">${asset("m-lifestyle")}Lifestyle</button>
-            <button data-go="journey"><span class="new">BARU</span>${gi("red", "house")}RUMAH</button>
-            <button data-act="semua">${asset("m-semua")}Semua Menu</button>
+            <button data-act="demo" data-t="Transfer">${fun("ic-transfer")}Transfer</button>
+            <button data-go="tagihan">${fun("ic-pembayaran")}Pembayaran</button>
+            <button data-act="demo" data-t="Pembelian">${fun("ic-pembelian")}Pembelian</button>
+            <button data-act="demo" data-t="Top-up e-wallet">${fun("ic-topup")}Top-up</button>
+            <button data-go="poin">${fun("ic-poin")}Bale Poin</button>
+            <button data-act="demo" data-t="Pinjaman dan KPR">${fun("ic-pinjaman")}Pinjaman</button>
+            <button data-go="journey"><span class="new">BARU</span>${fun("ic-rumah")}RUMAH</button>
+            <button data-act="semua">${fun("ic-lainnya")}Semua Menu</button>
           </div></div>
           <button class="bn bn-rumah" data-go="journey"><span class="bn-copy"><span class="tag">FITUR BARU</span><b>RUMAH balé</b><p>Transaksi harianmu, ujungnya rumah pertama.</p></span><img class="hero" src="assets/img/rumah-hero.webp" alt=""></button>
           <button class="bn" data-act="demo" data-t="balé pinjam"><span class="bn-copy"><img src="assets/kit/logo-pinjam-putih.png" alt="balé pinjam"><p>Solusi finansial untuk wujudkan rencana besarmu</p></span><span class="cw">${I.right}</span></button>

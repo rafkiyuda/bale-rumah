@@ -547,7 +547,7 @@
         R: "Sekolah Juara · Misi 26 Hari · Misi Bareng · Kelas 30 Detik",
         U: "Dari Sewa ke Rumah · Kampus Pass · Bayar sewa · Poin Rumah",
         M: "Setahun Siap KPR · Dana Siap Akad · Kunci Akad · Gajian Mampir",
-        A: "Kamu Bisa · Gaji Segini Bisa Rumah Apa? · Cek Siap KPR · Voucher Akad",
+        A: "Kamu Bisa · Kalkulator Rumah · Cek Siap KPR · Voucher Akad",
         H: "Rumah Saya · Sekalian di sini · Bantalan Cicilan"
       };
       return `${topbar("RUMAH balé")}

@@ -240,9 +240,9 @@
     const t = q.toLowerCase();
     if (/cepat|kapan|lama/.test(t)) return `Sekarang perkiraan siapmu ${r.siap}. Biar lebih cepat: naikkan setoran ke ${rpShort(r.nabung + 300000)} per bulan, tukar Poin Rumah ke Dana Siap Akad, atau turunkan target rumah ke sekitar ${rpShort(Math.min(c.harga, r.hargaMax))}.`;
     if (/subsidi|komersial|flpp/.test(t)) return r.subsidi ? `Dengan harga ${rpShort(c.harga)} dan gaji ${rpShort(c.gaji)}, simulasi ini masuk kisaran rumah subsidi (asumsi demo: bunga tetap 5%, DP mulai 1%). Syarat resminya tetap perlu dicek saat pengajuan.` : `Simulasi ini masuk KPR komersial, karena harga di atas Rp185 jt atau gaji di atas Rp8 jt (asumsi demo). Bunganya diasumsikan 8% dan DP minimal 5%.`;
-    if (/cicilan|bulan|rasio|berat|aman/.test(t)) return `Cicilanmu sekitar ${rp(r.cicilan)} per bulan. Ditambah cicilan lain, totalnya ${Math.round(r.rasio * 100)}% dari gaji. Batas aman yang dipakai di sini 30%, jadi statusnya ${r.status[0].toLowerCase()}.`;
+    if (/cicilan|bulan|rasio|berat|aman/.test(t)) return `Cicilanmu sekitar ${rp(r5(r.cicilan, 1000))} per bulan. Ditambah cicilan lain, totalnya ${Math.round(r.rasio * 100)}% dari gaji. Batas aman yang dipakai di sini 30%, jadi statusnya ${r.status[0].toLowerCase()}.`;
     if (/rumah apa|harga|maksimal|mampu/.test(t)) return `Dengan cicilan paling banyak 30% gaji, rumah yang aman untukmu sekitar ${rpShort(r.hargaMax)} dengan DP ${r.dp}% dan tenor ${r.tenor} tahun.`;
-    return `Ringkasnya: rumah ${rpShort(c.harga)}, cicilan ${rp(r.cicilan)} per bulan (${r.status[0].toLowerCase()}), dana awal ${rpShort(r.danaAwal)}, perkiraan siap ${r.siap}. Tanya soal cicilan, subsidi, atau cara biar lebih cepat.`;
+    return `Ringkasnya: rumah ${rpShort(c.harga)}, cicilan ${rp(r5(r.cicilan, 1000))} per bulan (${r.status[0].toLowerCase()}), dana awal ${rpShort(r.danaAwal)}, perkiraan siap ${r.siap}. Tanya soal cicilan, subsidi, atau cara biar lebih cepat.`;
   }
 
   /* ---------- router ---------- */
@@ -1078,7 +1078,8 @@
       .then(j => { if (!j || !j.answer) return Promise.reject(); msg.pending = false; msg.ai = j.answer; msg.src = "Dijawab Gemini · cek ulang angkanya"; render(false, true); scrollChat(); })
       .catch(lokal);
   }
-  function scrollChat() { const b = app.querySelector(".asisten-box"); if (b && b.scrollIntoView) b.scrollIntoView({block: "center"}); }
+  function scrollChat() { const b = app.querySelector(".asisten-box"), sc = app.querySelector(".scroll");
+    if (b && sc) sc.scrollTop += b.getBoundingClientRect().top - sc.getBoundingClientRect().top - 90; }
 
   /* ---------- sheet ---------- */
   function sheet(html) {

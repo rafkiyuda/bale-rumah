@@ -195,7 +195,7 @@
       {t: "Top-up e-wallet", d: "Kemarin, 19.10", a: -100000, p: 10}
     ];
     const by = {
-      R: [{t: "Nabung Misi 26 Hari", d: "Kemarin, 15.05", a: -2000, p: 5}, {t: "QRIS · Kantin sekolah", d: "Kemarin, 10.12", a: -12000, p: 12}, {t: "Uang saku masuk", d: "Senin, 06.30", a: 150000, p: 0}],
+      R: [{t: "Nabung Misi 26 Hari", d: "Kemarin, 15.05", a: -1000, p: 5}, {t: "QRIS · Kantin sekolah", d: "Kemarin, 10.12", a: -12000, p: 12}, {t: "Uang saku masuk", d: "Senin, 06.30", a: 150000, p: 0}],
       U: [{t: "Bayar sewa hunian", d: "1 Des, 09.00", a: -1100000, p: 110}, {t: "QRIS · Fotokopi kampus", d: "Kemarin, 13.20", a: -7500, p: 8}, {t: "Kiriman masuk", d: "28 Nov, 08.00", a: 1500000, p: 0}],
       M: [{t: "Gaji masuk", d: "25 Nov, 07.00", a: 5800000, p: 0}, {t: "Autodebet ke Dana Siap Akad", d: "26 Nov, 07.01", a: -600000, p: 60}, {t: "Tagihan listrik", d: "26 Nov, 20.15", a: -215000, p: 22}],
       A: [{t: "Gaji masuk", d: "25 Nov, 07.00", a: 8200000, p: 0}, {t: "Autodebet ke Dana Siap Akad", d: "26 Nov, 07.01", a: -1000000, p: 100}, {t: "Tagihan internet", d: "26 Nov, 21.00", a: -330000, p: 33}],
@@ -211,7 +211,7 @@
     const tabungRumah = {R: 28000, U: 0, M: 600000, A: 1000000, H: 0}[k];
     const biayaRumah = {R: 0, U: S.sewa, M: 0, A: 0, H: 1120000}[k];
     const rutin = Math.max(0, keluar - tabungRumah - biayaRumah);
-    const punya = {R: S.stamps * 2000, U: S.points * 1.2, M: S.dana, A: S.dana, H: S.bantalan}[k];
+    const punya = {R: S.stamps * 1000, U: S.points * 1.2, M: S.dana, A: S.dana, H: S.bantalan}[k];
     return {masuk, keluar, rutin, tabungRumah, biayaRumah, punya};
   }
   const r5 = (v, step = 50000) => Math.round(v / step) * step;
@@ -346,7 +346,7 @@
 
   function autoList(k) {
     const rows = {
-      R: [[gi("teal", "26"), "Nabung Misi 26 Hari", "Rp2.000 tiap hari", true, "misi26"]],
+      R: [[gi("teal", "26"), "Nabung Misi 26 Hari", "Rp1.000 tiap hari", true, "misi26"]],
       U: [[gi("red", "house"), "Bayar sewa hunian", rp(S.sewa) + " · tiap tanggal 1", true, "sewa"]],
       M: [[fic("ic-gajian", gi("blue", "inbox")), "Gajian Mampir", "Gaji dari bank lain · tanggal 25", S.auto.gajian, "siapkpr"],
           [gi("purple", "key"), "Setoran Dana Siap Akad", rp(600000) + " · tanggal 26", S.auto.dana, "siapkpr"],
@@ -639,14 +639,14 @@
           <div class="chips">${[800000, 1200000, 1500000, 2000000].map(v => `<button class="chipbtn${S.sewa === v ? " on" : ""}" data-act="sewa-set" data-v="${v}">${rpShort(v)}</button>`).join("")}</div>
         </div></div>
         <div class="pad" style="margin-top:12px"><div class="sw-cmp">
-          <div class="sw-tile rent"><span class="sw-tag">Tetap sewa</span><b>${rpShort(S.sewa)}<small>/bln</small></b>
+          <div class="sw-tile rent"><span class="sw-tag">Tetap sewa</span><b>${rp(S.sewa)}<small>/bln</small></b>
             <p>20 tahun bayar <strong>${rpShort(S.sewa * 240)}</strong></p><em>Rumahnya tetap milik orang lain</em></div>
-          <div class="sw-tile own"><span class="sw-tag">Nyicil rumah subsidi</span><b>${rpShort(r5(c.cicilan, 1000))}<small>/bln</small></b>
-            <p>20 tahun bayar <strong>${rpShort(c.cicilan * 240)}</strong></p><em>Rumah ${rpShort(c.harga)} jadi milikmu</em></div>
+          <div class="sw-tile own"><span class="sw-tag">Nyicil rumah subsidi</span><b>${rp(r5(c.cicilan, 1000))}<small>/bln</small></b>
+            <p>20 tahun bayar <strong>${rpShort(r5(c.cicilan, 1000) * 240)}</strong></p><em>Rumah ${rpShort(c.harga)} jadi milikmu</em></div>
         </div>
         ${S.sewa >= c.cicilan
-          ? `<div class="sw-verdict ok">${G.check}<span><b>Sewamu sudah cukup untuk cicilan.</b> Bahkan lebih ${rpShort(r5(S.sewa - c.cicilan, 1000))} per bulan. Yang kurang tinggal dana awal di bawah ini.</span></div>`
-          : `<div class="sw-verdict warn">${G.coins}<span><b>Cicilan lebih besar ${rpShort(r5(c.cicilan - S.sewa, 1000))} per bulan.</b> Selisihnya bisa kamu latih dari sekarang dengan menabung tiap bulan.</span></div>`}
+          ? `<div class="sw-verdict ok">${G.check}<span><b>Sewamu sudah cukup untuk cicilan.</b> Bahkan lebih ${rp(r5(S.sewa - c.cicilan, 1000))} per bulan. Yang kurang tinggal dana awal di bawah ini.</span></div>`
+          : `<div class="sw-verdict warn">${G.coins}<span><b>Cicilan lebih besar ${rp(r5(c.cicilan - S.sewa, 1000))} per bulan.</b> Selisihnya bisa kamu latih dari sekarang dengan menabung tiap bulan.</span></div>`}
         </div>
         <div class="pad" style="margin-top:12px"><div class="card">
           <div class="sw-q">Biar bisa pindah ke rumah sendiri, siapkan dana awal</div>
@@ -955,7 +955,7 @@
         </div>
         <p style="font-size:12.5px;opacity:.85;margin:18px 30px 0;line-height:1.5">Transaksi harian yang sama, tapi ujungnya rumah pertama.</p>
         <div style="margin-top:auto;padding:20px;width:100%;display:flex;gap:10px">
-          <button class="btn" style="background:rgba(255,255,255,.14);color:#fff" data-go="poin">Lihat poin</button>
+          ${last.stamp ? `<button class="btn" style="background:rgba(255,255,255,.14);color:#fff" data-go="misi26">Lihat rumahku</button>` : `<button class="btn" style="background:rgba(255,255,255,.14);color:#fff" data-go="poin">Lihat poin</button>`}
           <button class="btn btn-white" style="border-radius:12px" data-act="home">Selesai</button>
         </div>
       </div>`;
@@ -1001,7 +1001,7 @@
 
   /* kartu program per tahap di beranda */
   const FEATURE_CARD = {
-    R: () => featureCard("misi26", "R", "Misi 26 Hari", `${S.stamps} dari 26 stempel · hari ke-${S.stampDay}`, (S.stamps / 26) * 100, S.stampToday ? "Stempel hari ini sudah dapat" : "Nabung Rp2.000 untuk stempel hari ini"),
+    R: () => featureCard("misi26", "R", "Misi 26 Hari", `${S.stamps} dari 26 stempel · hari ke-${S.stampDay}`, (S.stamps / 26) * 100, S.stampToday ? "Stempel hari ini sudah dapat" : "Nabung mulai Rp1.000 untuk stempel hari ini"),
     U: () => featureCard("sewa", "U", "Dari Sewa ke Rumah", `Episode ${S.episodes} dari 6 selesai`, S.episodes / 6 * 100, "Lanjut: DP itu sebenarnya berapa"),
     M: () => featureCard("siapkpr", "M", "Setahun Siap KPR", `${rp(S.dana)} dari ${rpShort(S.danaTarget)}`, S.dana / S.danaTarget * 100, `Kunci Akad ${S.kunci} dari 12 setoran`),
     A: () => featureCard("ceksiap", "A", "Cek Siap KPR", `${S.cek.filter(x => x === true).length} dari 6 hal siap`, S.cek.filter(x => x === true).length / 6 * 100, "Status: hampir siap"),
@@ -1228,7 +1228,7 @@
       <div class="mission">${gi("amber", "!")}<span><b>Ini prototipe</b><small>Notifikasi di sini contoh, tidak ada yang dikirim.</small></span></div>`),
     "close-sheet": () => closeSheet(),
     stamp: el => {
-      const v = +(el && el.dataset.v) || 2000;
+      const v = +(el && el.dataset.v) || 1000;
       giveStamp(v, "Nabung Misi 26 Hari");
       render(false, true); stampSheet(v, "dari saldo");
     },

@@ -188,7 +188,7 @@
       const o = ONB[S.onb];
       return `<div class="screen onb" style="position:static;flex:1">
         <div style="display:flex;justify-content:flex-end;padding:12px 16px 0"><button class="btn btn-ghost btn-sm" data-go="login">Lewati</button></div>
-        <div class="onb-art">${ART[S.onb]}</div>
+        <div class="onb-art">${S.onb === 2 ? '<img src="assets/img/rumah-hero.webp" alt="" style="width:300px;height:auto">' : ART[S.onb]}</div>
         <div class="onb-copy"><div class="eyebrow">${o.e}</div><h1>${o.h}</h1><p>${o.p}</p></div>
         <div class="dots">${ONB.map((_, i) => `<span class="${i === S.onb ? "on" : ""}"></span>`).join("")}</div>
         <div class="onb-foot">${S.onb < 2
@@ -239,9 +239,9 @@
           </div>
         </div>
 
-        <div class="pad" style="margin-top:16px"><button class="rumah-entry" data-go="journey">
-          <svg viewBox="0 0 100 100" width="46" height="46" style="flex:none"><path d="M14 46 L50 14 L86 46 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="#fff" stroke="#E8131B" stroke-width="7" stroke-linejoin="round"/><path d="M14 66 H86 V88 a4 4 0 0 1-4 4 H18 a4 4 0 0 1-4-4 Z" fill="#0057FF"/></svg>
-          <span><span class="tag">FITUR BARU</span><b>RUMAH balé</b><small>Fitur baru di balé by BTN: dari rekening pertama, sampai rumah pertama</small></span>${I.chev}</button></div>
+        <div class="pad" style="margin-top:16px"><button class="rumah-entry rumah-hero" data-go="journey">
+          <span class="rh-copy"><span class="tag">FITUR BARU</span><b>RUMAH balé</b><small>Transaksi harianmu, ujungnya rumah pertama.</small><span class="rh-cta">Lihat Langkah Rumah ${I.chev}</span></span>
+          <img src="assets/img/rumah-hero.webp" alt="" class="rh-img"></button></div>
 
         <div class="sec-title"><h3>Langkah Rumah</h3><button data-go="journey">Lihat tahap</button></div>
         <div class="pad"><button class="card" style="width:100%;text-align:left" data-go="journey">

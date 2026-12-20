@@ -373,3 +373,10 @@ body{background-image:radial-gradient(circle at 15% 20%,rgba(232,19,27,.08),tran
 .side-title span{color:var(--blue)}
 .chev{width:18px;height:18px;flex:none;margin-left:auto;color:var(--muted)}
 .rumah-entry > span{flex:1;min-width:0}
+.rumah-hero{position:relative;overflow:hidden;min-height:150px;padding:16px 16px 16px 18px;align-items:stretch}
+.rumah-hero .rh-copy{display:flex;flex-direction:column;align-items:flex-start;max-width:56%;position:relative;z-index:1}
+.rumah-hero .rh-copy b{font-size:18px}
+.rumah-hero .rh-copy small{margin-top:4px;line-height:1.4}
+.rumah-hero .rh-cta{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:2px;font-size:12.5px;font-weight:800;color:var(--blue)}
+.rumah-hero .rh-cta .chev{margin-left:0;color:var(--blue);width:16px;height:16px}
+.rumah-hero .rh-img{position:absolute;right:-8px;bottom:-10px;width:52%;height:auto}

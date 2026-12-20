@@ -48,6 +48,13 @@
       const tr = target.getBoundingClientRect(), sr = sc.getBoundingClientRect();
       if (tr.top < sr.top + 70 || tr.bottom > sr.bottom - 30) sc.scrollTop += tr.top - sr.top - Math.max(80, (sr.height - tr.height) / 3);
     }
+    reposition(s);
+    return true;
+  }
+
+  function reposition(s) {
+    const target = document.querySelector(s.sel);
+    if (!target) return;
     requestAnimationFrame(() => {
       const d = device.getBoundingClientRect(), r = target.getBoundingClientRect(), p = s.pad ?? 6;
       const top = r.top - d.top - p, left = r.left - d.left - p, w = r.width + 2 * p, h = r.height + 2 * p;
@@ -58,7 +65,6 @@
       card.style.top = (fitsBelow ? below : Math.max(40, top - cardH - 12)) + "px";
       card.classList.toggle("up", !fitsBelow);
     });
-    return true;
   }
 
   function step(n) {
@@ -120,6 +126,7 @@
     syncFab();
   }).observe(app, {childList: true});
   window.addEventListener("resize", () => { if (active) step(i); });
+  document.addEventListener("scroll", () => { if (active) { const s = visibleSteps()[i]; if (s) reposition(s); } }, true);
   document.addEventListener("keydown", e => {
     if (!active) return;
     if (e.key === "Escape") end(); else if (e.key === "ArrowRight") step(i + 1); else if (e.key === "ArrowLeft") step(i - 1);

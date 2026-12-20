@@ -539,3 +539,77 @@ button.card{display:block;width:100%;text-align:left}
 .vid-bar i{display:block;height:100%;width:0;border-radius:4px;background:#fff;animation:vid 2.6s linear forwards}
 @keyframes vid{to{width:100%}}
 button.mission{width:100%;text-align:left;background:none;border:0;font:inherit;cursor:pointer}
+
+/* ===== Dari Sewa ke Rumah ===== */
+.sw-q{font-size:13.5px;font-weight:600;color:var(--navy);line-height:1.4}
+.sw-amt{font-size:26px;font-weight:600;color:var(--navy);margin-top:8px}
+.sw-amt small{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.sw-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw-tile{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.sw-tile.rent{background:#EEF2F7;color:#4F5D73}
+.sw-tile.own{background:var(--blue);color:#fff}
+.sw-tag{font-size:11px;font-weight:600;letter-spacing:.02em;opacity:.85}
+.sw-tile b{font-size:20px;font-weight:600}
+.sw-tile b small{font-size:11.5px;font-weight:500;margin-left:2px;opacity:.8}
+.sw-tile p{font-size:11.5px;line-height:1.4}
+.sw-tile em{font-style:normal;font-size:11.5px;font-weight:600;line-height:1.35;margin-top:auto}
+.sw-tile.rent em{color:#B3261E}
+.sw-verdict{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 14px;margin-top:10px;font-size:12.5px;line-height:1.5}
+.sw-verdict svg{width:20px;height:20px;flex:none;margin-top:1px}
+.sw-verdict.ok{background:#E3F5EA;color:#1E5E37}
+.sw-verdict.warn{background:#FFF1D9;color:#7A4A00}
+.sw-total{border-top:1px dashed #CFDBEA;margin-top:4px;padding-top:10px}
+.sw-total span,.sw-total b{color:var(--navy);font-weight:600}
+
+/* ===== Misi 26 Hari: alur nabung ===== */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.how div{position:relative;background:var(--panel);border-radius:12px;padding:12px 8px 10px;text-align:center;color:var(--navy)}
+.how svg,.how img{width:26px;height:26px;display:block;margin:2px auto 6px}
+.how img{border-radius:50%}
+.how small{font-size:11px;line-height:1.3;display:block;color:var(--ink-soft)}
+.how-n{position:absolute;top:6px;left:8px;font-size:10px;font-weight:700;color:var(--blue)}
+.nb-row{background:#fff;border-radius:12px;padding:10px;margin:8px 0}
+.stamp-won{text-align:center}
+.stamp-big{width:86px;height:86px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:700;color:#fff;background:linear-gradient(150deg,#33E3C4,#0BBF9C);box-shadow:0 10px 24px -10px rgba(11,191,156,.8);animation:stampIn .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stampIn{0%{transform:scale(2.2) rotate(-18deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.stamp-won .sw-verdict{text-align:left}
+.succ-stamp{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.16);border-radius:20px;padding:6px 12px 6px 6px;font-size:12.5px;margin-top:10px}
+.succ-stamp span{width:26px;height:26px;border-radius:50%;background:linear-gradient(150deg,#33E3C4,#0BBF9C);display:grid;place-items:center;font-weight:700;font-size:12px}
+
+/* ===== Rumah misi (stempel jadi rumah) ===== */
+.rm-card{padding:0;overflow:hidden}
+.rm-scene{position:relative}
+.rm-svg{display:block;width:100%;height:auto}
+.rm-hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.rm-count{background:#fff;border-radius:20px;padding:5px 12px 5px 6px;font-size:11.5px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px -6px rgba(19,58,107,.4)}
+.rm-count i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,#33E3C4,#0BBF9C);font-size:11.5px}
+.rm-day{background:rgba(255,255,255,.85);border-radius:20px;padding:5px 10px;font-size:10.5px;color:var(--ink-soft)}
+.rm-now{padding:14px 16px 4px}
+.rm-now b{display:block;font-size:14.5px;color:var(--navy);font-weight:600}
+.rm-now small{font-size:12px;color:var(--ink-soft)}
+.rm-levels{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 6px;scrollbar-width:none}
+.rm-lv{flex:0 0 92px;border-radius:14px;padding:10px 8px;text-align:center;background:#fff;border:1.5px solid var(--line)}
+.rm-lv b{display:block;font-size:11px;color:var(--navy);font-weight:600;line-height:1.25;margin-top:6px;min-height:28px}
+.rm-lv small{font-size:10.5px;color:var(--muted)}
+.rm-ic{width:36px;height:36px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:var(--panel);color:var(--blue)}
+.rm-ic svg{width:20px;height:20px}
+.rm-lv.done{background:#E9F8EF;border-color:#BDE7CB}.rm-lv.done .rm-ic{background:var(--green);color:#fff}
+.rm-lv.now{border-color:var(--blue);box-shadow:0 6px 16px -10px rgba(30,91,180,.6)}.rm-lv.now .rm-ic{background:var(--blue);color:#fff}
+.rm-lv.locked{background:#F1F3F7;opacity:.75}.rm-lv.locked .rm-ic{background:#E1E5EC;color:#8C99AD}
+.rm-dots{display:flex;justify-content:center;gap:3px;margin:6px 0 4px}
+.rm-dots i{width:8px;height:8px;border-radius:50%;background:#DCE3EC}
+.rm-dots i.on{background:#0BBF9C}
+.rm-dots i.g{box-shadow:0 0 0 1.5px #E5484D}
+.rm-card .kv,.rm-card>div[style]{margin-left:16px;margin-right:16px}
+.rm-card .how{margin:14px 16px 16px}
+.rm-mini{position:relative;border-radius:16px;overflow:hidden;margin-top:6px}
+.rm-mini .stamp-big{position:absolute;right:10px;bottom:10px;width:54px;height:54px;font-size:20px;margin:0}
+
+/* ikon gambar tambahan */
+.ai.fic{object-fit:contain;border-radius:0;background:none}
+.menu .ai.fic{width:56px;height:56px}
+.gico.gnorm{background:none}
+.gico.gnorm img{width:112%;height:112%;object-fit:contain}
+.ai-av{width:34px;height:34px;object-fit:contain;flex:none}
+.prod .fic{width:44px;height:44px;margin-bottom:6px}
+.sheet-ic{display:block;width:64px;height:64px;object-fit:contain;margin:0 auto 6px}

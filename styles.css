@@ -380,3 +380,15 @@ body{background-image:radial-gradient(circle at 15% 20%,rgba(232,19,27,.08),tran
 .rumah-hero .rh-cta{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:2px;font-size:12.5px;font-weight:800;color:var(--blue)}
 .rumah-hero .rh-cta .chev{margin-left:0;color:var(--blue);width:16px;height:16px}
 .rumah-hero .rh-img{position:absolute;right:-8px;bottom:-10px;width:52%;height:auto}
+/* aset dari tim */
+.quick .qimg{width:50px;height:50px;border-radius:50%;display:block;object-fit:cover}
+.quick .qrumah{display:grid;place-items:center;background:linear-gradient(150deg,#F2232A,#C40D14);color:#fff}
+.quick .qrumah svg{width:24px;height:24px}
+.quick button{font-size:11px;line-height:1.2;text-align:center}
+.nav .nimg{width:24px;height:24px;object-fit:contain;filter:grayscale(1) opacity(.55)}
+.nav button.on .nimg{filter:none}
+.nav button.on{color:var(--blue)}
+.nav .scan{margin-top:-30px}
+.nav .qris-img{width:64px;height:64px;border-radius:50%;box-shadow:0 10px 20px -8px rgba(0,65,194,.6);border:4px solid #fff}
+.kit-banner{display:block;width:100%;border-radius:18px;overflow:hidden}
+.kit-banner img{display:block;width:100%;height:auto}

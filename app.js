@@ -138,11 +138,11 @@
   /* ---------- shared pieces ---------- */
   const topbar = (title, right = "") => `<header class="topbar"><button class="icon-btn" data-back aria-label="Kembali">${I.back}</button><h2>${title}</h2>${right}</header>`;
   const nav = active => `<nav class="nav" aria-label="Menu utama">
-      <button data-go="home" class="${active === "home" ? "on" : ""}">${I.grid}<span>Beranda</span></button>
+      <button data-go="home" class="${active === "home" ? "on" : ""}"><img class="nimg" src="assets/kit/n-home.png" alt=""><span>Beranda</span></button>
       <button data-go="journey" class="${active === "journey" ? "on" : ""}">${I.home}<span>RUMAH</span></button>
-      <button data-go="qris" class="scan" aria-label="Bayar QRIS"><span class="ring">${I.scan}</span><span>QRIS</span></button>
-      <button data-go="riwayat" class="${active === "riwayat" ? "on" : ""}">${I.list}<span>Riwayat</span></button>
-      <button data-go="akun" class="${active === "akun" ? "on" : ""}">${I.user}<span>Akun</span></button>
+      <button data-go="qris" class="scan" aria-label="Bayar QRIS"><img class="qris-img" src="assets/kit/n-qris.png" alt=""></button>
+      <button data-go="riwayat" class="${active === "riwayat" ? "on" : ""}"><img class="nimg" src="assets/kit/n-chart.png" alt=""><span>Riwayat</span></button>
+      <button data-go="akun" class="${active === "akun" ? "on" : ""}"><img class="nimg" src="assets/kit/n-user.png" alt=""><span>Akun</span></button>
     </nav>`;
   const stageChip = k => `<span class="chip st-${k}">Tahap ${k} · ${STAGES[k].name}</span>`;
   const av = k => `<span class="av st-${k}">${PERSONAS[k].first[0]}</span>`;
@@ -228,14 +228,14 @@
           <div class="amt">${S.hide ? "Rp •••••••" : rp(S.balance)}</div>
           <div class="acct">Rekening contoh · 0000 0000 ${k}26</div>
           <div class="quick">
-            <button data-act="demo" data-t="Transfer"><span class="qi">${I.send}</span>Transfer</button>
-            <button data-go="tagihan"><span class="qi">${I.receipt}</span>Pembayaran</button>
-            <button data-act="demo" data-t="Pembelian"><span class="qi">${I.bolt}</span>Pembelian</button>
-            <button data-act="demo" data-t="Top-up e-wallet"><span class="qi">${I.wallet}</span>Top-up</button>
-            <button data-go="${p.feature}"><span class="qi red">${I.home}</span>RUMAH</button>
-            <button data-act="demo" data-t="Pinjaman dan KPR"><span class="qi">${I.key}</span>Pinjaman</button>
-            <button data-go="poin"><span class="qi">${I.star}</span>Poin</button>
-            <button data-act="demo" data-t="Semua menu"><span class="qi">${I.grid}</span>Lainnya</button>
+            <button data-act="demo" data-t="Transfer"><img class="qimg" src="assets/kit/m-transfer.png" alt="">Transfer</button>
+            <button data-go="tagihan"><img class="qimg" src="assets/kit/m-pembayaran.png" alt="">Pembayaran</button>
+            <button data-act="demo" data-t="Pembelian"><img class="qimg" src="assets/kit/m-pembelian.png" alt="">Pembelian</button>
+            <button data-go="poin"><img class="qimg" src="assets/kit/m-poin.png" alt="">Bale Poin</button>
+            <button data-act="demo" data-t="Cardless"><img class="qimg" src="assets/kit/m-cardless.png" alt="">Cardless</button>
+            <button data-act="demo" data-t="Lifestyle"><img class="qimg" src="assets/kit/m-lifestyle.png" alt="">Lifestyle</button>
+            <button data-go="${p.feature}"><span class="qimg qrumah">${I.home}</span>RUMAH</button>
+            <button data-act="demo" data-t="Semua menu"><img class="qimg" src="assets/kit/m-semua.png" alt="">Semua Menu</button>
           </div>
         </div>
 
@@ -255,6 +255,7 @@
         <div class="pad"><div class="card">${missionsFor(k)}</div></div>
 
         <div class="sec-title"><h3>Buat kamu</h3></div>
+        <div class="pad" style="margin-bottom:12px"><button class="kit-banner" data-act="demo" data-t="balé pinjam"><img src="assets/kit/banner-pinjam.webp" alt="balé pinjam"></button></div>
         <div class="hscroll">${promosFor(k)}</div>
         <p class="small-print">Prototipe konsep tim MIST. Nama, saldo, dan nomor rekening adalah contoh. Program dan angka berstatus usulan tim.</p>
       </div>${nav("home")}`;
@@ -602,7 +603,7 @@
           <img src="assets/bale-logo-konsep.png" alt="logo balé by BTN" style="width:44px;height:44px;border-radius:10px;border:1px solid var(--line)">
           <p style="font-size:12px;color:var(--ink-soft);line-height:1.5">Konsep program RUMAH untuk balé by BTN, dibuat tim peserta 23rd MIST IMCC FEB UI. Bukan aplikasi resmi BTN.</p>
         </div>
-        <button class="btn btn-line" style="width:100%;margin-top:16px" data-act="logout">${I.logout.replace("<svg", '<svg width="18" height="18"')} Keluar dari demo</button>
+        <button class="btn btn-line" style="width:100%;margin-top:16px" data-act="logout"><img src="assets/kit/n-logout.png" alt="" style="width:22px;height:22px"> Keluar dari demo</button>
         <div class="spacer"></div>
       </div></div>${nav("akun")}`
   };

@@ -28,6 +28,22 @@
     bolt: sv('<path d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/>', 2.2),
     drop: sv('<path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5z"/>', 2.2),
     check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 3),
+    percent: sv('<circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M18 6L6 18"/>', 2.2),
+    building: sv('<path d="M5 20V6l7-3v17M12 9h7v11M8 8h1M8 12h1M8 16h1M15 13h1M15 17h1M3 20h18"/>', 2),
+    shield: sv('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', 2.1),
+    users: sv('<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.7-5 5.5-5s5 2 5.5 5"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.4.2 4 1.9 4.5 4.8"/>', 2),
+    wrench: sv('<path d="M15 4a4.5 4.5 0 0 0-4.3 5.8L4 16.5 7.5 20l6.7-6.7A4.5 4.5 0 0 0 20 9l-2.8 2.8-3-.5-.5-3L16.5 5.5A4.5 4.5 0 0 0 15 4z"/>', 2),
+    phone: sv('<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>', 2.2),
+    signal: sv('<path d="M5 19v-3M9.5 19v-6M14 19V9M18.5 19V5"/>', 2.6),
+    star: sv('<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.9z"/>', 2),
+    flow: sv('<path d="M3.5 17l5-5 4 3.5 7.5-8"/><path d="M15 7.5h5v5"/>', 2.4),
+    inbox: sv('<path d="M4 13.5l2-8h12l2 8v5H4z"/><path d="M4 13.5h4.5l1 2h5l1-2H20M12 3.5v7M9.5 8l2.5 2.5L14.5 8"/>', 2),
+    receipt: sv('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>', 2),
+    event: sv('<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h3"/>', 2),
+    wallet: sv('<rect x="3.5" y="6.5" width="17" height="13" rx="2.5"/><path d="M16 13h2M3.5 10h17M7 6.5l8-3"/>', 2.2),
+    coin: sv('<circle cx="12" cy="12" r="8"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.6-1.2-1.5 0-2.6.8-2.6 2s1.1 1.6 2.6 2c1.6.4 2.8.9 2.8 2.2s-1.2 2.1-2.8 2.1c-1.2 0-2.2-.5-2.8-1.3M12 6.5v11"/>', 2),
+    send: sv('<path d="M4 12l16-8-6 16-2.5-6.5z"/>', 2.2),
+    calc: sv('<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>', 2.2),
     wifi: sv('<path d="M3.5 9.5a12 12 0 0 1 17 0M6.5 12.8a7.5 7.5 0 0 1 11 0M9.5 16a3 3 0 0 1 5 0"/><circle cx="12" cy="19" r=".6"/>', 2.4)
   };
   const asset = (n, cls = "ai") => `<img class="${cls}" src="assets/kit/${n}.png" alt="">`;
@@ -114,17 +130,25 @@
   };
   const ORDER = ["R", "U", "M", "A", "H"];
   const PERSONAS = {
-    R: {first: "Raka", full: "RAKA PRATAMA PUTRA", ini: "RP", desc: "16 tahun, kelas 11 SMK", acct: "0000-2026-0001-1", balance: 186500, lr: 9, points: 140, feature: "misi26", income: 600000},
-    U: {first: "Alya", full: "ALYA SALSABILA RAHMA", ini: "AS", desc: "20 tahun, mahasiswa, menyewa", acct: "0000-2026-0002-2", balance: 1240000, lr: 24, points: 620, feature: "sewa", income: 1500000},
-    M: {first: "Nadia", full: "NADIA PUTRI LESTARI", ini: "NP", desc: "24 tahun, karyawan baru", acct: "0000-2026-0003-3", balance: 4250000, lr: 47, points: 1380, feature: "siapkpr", income: 5800000},
-    A: {first: "Bima", full: "BIMA ADITYA NUGRAHA", ini: "BA", desc: "27 tahun, siap ajukan KPR", acct: "0000-2026-0004-4", balance: 6730000, lr: 78, points: 2410, feature: "ceksiap", income: 8200000},
-    H: {first: "Dimas", full: "DIMAS ARYA WIBOWO", ini: "DA", desc: "31 tahun, baru terima kunci", acct: "0000-2026-0005-5", balance: 3115000, lr: 100, points: 3050, feature: "rumahsaya", income: 9500000}
+    R: {first: "Raka", full: "RAKA PRATAMA PUTRA", ini: "RP", age: 16, desc: "16 tahun, kelas 11 SMK", acct: "0000-2026-0001-1", balance: 186500, lr: 9, points: 140, feature: "misi26", income: 600000},
+    U: {first: "Alya", full: "ALYA SALSABILA RAHMA", ini: "AS", age: 20, desc: "20 tahun, mahasiswa, menyewa", acct: "0000-2026-0002-2", balance: 1240000, lr: 24, points: 620, feature: "sewa", income: 1500000},
+    M: {first: "Nadia", full: "NADIA PUTRI LESTARI", ini: "NP", age: 24, desc: "24 tahun, karyawan baru", acct: "0000-2026-0003-3", balance: 4250000, lr: 47, points: 1380, feature: "siapkpr", income: 5800000},
+    A: {first: "Bima", full: "BIMA ADITYA NUGRAHA", ini: "BA", age: 27, desc: "27 tahun, siap ajukan KPR", acct: "0000-2026-0004-4", balance: 6730000, lr: 78, points: 2410, feature: "ceksiap", income: 8200000},
+    H: {first: "Dimas", full: "DIMAS ARYA WIBOWO", ini: "DA", age: 31, desc: "31 tahun, baru terima kunci", acct: "0000-2026-0005-5", balance: 3115000, lr: 100, points: 3050, feature: "rumahsaya", income: 9500000}
   };
   const fun = (n, cls = "fi") => `<img class="${cls}" src="assets/fun/${n}.webp" alt="">`;
   const banner = n => `<div class="pad" style="margin-top:12px"><img class="fhero" src="assets/fun/${n}.webp" alt=""></div>`;
   const AV = {R: "av-raka", U: "av-alya", M: "av-nadia", A: "av-bima", H: "av-dimas"};
-  const avatar = (k, size = 40) => `<img class="avimg" src="assets/fun/${AV[k]}.webp" alt="" style="width:${size}px;height:${size}px">`;
-  const stageIcon = k => `<span class="gico gfun" title="Tahap ${k}"><img src="assets/fun/tahap-${k.toLowerCase()}.webp" alt="${k}"></span>`;
+  /* Ikon fun hanya untuk segmen Gen Z (tahap R, U, M). Segmen milenial (A, H) memakai ikon balé biasa. */
+  const GEN = {R: "z", U: "z", M: "z", A: "m", H: "m"};
+  const isZ = (k = S.persona) => GEN[k] === "z";
+  const ico = (funName, normal, cls) => isZ() ? fun(funName, cls) : normal;
+  const avatar = (k, size = 40) => isZ(k)
+    ? `<img class="avimg" src="assets/fun/${AV[k]}.webp" alt="" style="width:${size}px;height:${size}px">`
+    : `<span class="av" style="width:${size}px;height:${size}px">${PERSONAS[k].ini}</span>`;
+  const stageIcon = k => isZ(k)
+    ? `<span class="gico gfun" title="Tahap ${k}"><img src="assets/fun/tahap-${k.toLowerCase()}.webp" alt="${k}"></span>`
+    : `<span class="gico g-${STAGES[k].color === "amber" ? "amber" : "pink"}" title="Tahap ${k}">${k}</span>`;
 
   /* ---------- state (memori tab saja) ---------- */
   const S = {
@@ -137,15 +161,20 @@
     cek: [true, true, true, true, "half", false],
     tagihan: {listrik: true, air: true, ipl: false, internet: false},
     bantalan: 1350000, rs90: 2,
-    ak: {mode: "tahun", filter: "semua", sisih: false},
-    tx: []
+    ak: {mode: "tahun", filter: "semua", sisih: false, m: 11},
+    tx: [],
+    tf: {to: 0, amt: 100000}, beliTab: "pulsa",
+    extra: {}, friends: [["Tia", 9]], kelas: [false, false, false], quiz: null, kpr: null,
+    calc: null, chat: [], aiReady: null
   };
   function loadPersona(k) {
     const p = PERSONAS[k];
     S.persona = k; S.balance = p.balance; S.points = p.points; S.lr = p.lr; S.hide = true; S.card = 0;
     S.gaji = k === "A" ? 8200000 : 5800000;
-    S.ak = {mode: "tahun", filter: "semua", sisih: false};
+    S.ak = {mode: "tahun", filter: "semua", sisih: false, m: 11};
     S.tx = baseTx(k);
+    S.dana = k === "A" ? 28500000 : 7420000; S.danaTarget = k === "A" ? 27000000 : 12000000;
+    S.calc = calcDefaults(k); S.chat = []; S.kpr = null; S.extra = {};
   }
   function baseTx(k) {
     const common = [
@@ -161,7 +190,60 @@
     };
     return [...common, ...by[k]];
   }
-  loadPersona("M");
+  /* ---------- kalkulator rumah: baca riwayat transaksi contoh ---------- */
+  function riwayat(k) {
+    const yr = akYear(k), n = yr.length;
+    const masuk = yr.reduce((a, d) => a + d.in, 0) / n;
+    const keluar = yr.reduce((a, d) => a + d.out, 0) / n;
+    const tabungRumah = {R: 28000, U: 0, M: 600000, A: 1000000, H: 0}[k];
+    const biayaRumah = {R: 0, U: S.sewa, M: 0, A: 0, H: 1120000}[k];
+    const rutin = Math.max(0, keluar - tabungRumah - biayaRumah);
+    const punya = {R: S.stamps * 2000, U: S.points * 1.2, M: S.dana, A: S.dana, H: S.bantalan}[k];
+    return {masuk, keluar, rutin, tabungRumah, biayaRumah, punya};
+  }
+  const r5 = (v, step = 50000) => Math.round(v / step) * step;
+  function calcDefaults(k) {
+    const h = riwayat(k), p = PERSONAS[k];
+    return {
+      age: p.age, gaji: k === "R" || k === "U" ? 4500000 : r5(h.masuk, 100000), biaya: r5(h.rutin), lain: {R: 0, U: 0, M: 0, A: 450000, H: 1120000}[k],
+      harga: {R: 175000000, U: 175000000, M: 185000000, A: 270000000, H: 300000000}[k], dp: {R: 1, U: 1, M: 5, A: 5, H: 10}[k], tenor: 20
+    };
+  }
+  const BULAN_SKRG = 11, TAHUN_SKRG = 2026;
+  function hitung(c, k = S.persona) {
+    const h = riwayat(k);
+    const subsidi = c.harga <= 185000000 && c.gaji <= 8000000;
+    const dp = subsidi ? c.dp : Math.max(5, c.dp);
+    const bunga = subsidi ? 0.05 : 0.08;
+    const usiaMulai = Math.max(c.age, 21);
+    const maxTenor = clamp(Math.floor((65 - usiaMulai) / 5) * 5, 5, 30);
+    const tenor = Math.min(c.tenor, maxTenor);
+    const pokok = c.harga * (1 - dp / 100);
+    const cicilan = annuity(pokok, bunga, tenor);
+    const rasio = (cicilan + c.lain) / Math.max(c.gaji, 1);
+    const status = rasio <= 0.3 ? ["Aman", "ok"] : rasio <= 0.4 ? ["Mepet", "warn"] : ["Berat", "bad"];
+    const cicilanMax = Math.max(0, c.gaji * 0.3 - c.lain);
+    const hargaMax = pvFromPayment(cicilanMax, bunga, tenor) / (1 - dp / 100);
+    const danaAwal = c.harga * dp / 100 + c.harga * (subsidi ? 0.02 : 0.04);
+    const sisa = k === "R" || k === "U" ? h.masuk - c.biaya - (k === "U" ? S.sewa : 0) : c.gaji - c.biaya - c.lain;
+    const nabung = Math.max(0, r5(sisa * 0.6));
+    const kurang = Math.max(0, danaAwal - h.punya);
+    const bulanDana = kurang === 0 ? 0 : nabung > 0 ? Math.ceil(kurang / nabung) : Infinity;
+    const bulanUsia = Math.max(0, Math.ceil((21 - c.age) * 12));
+    const bulan = Math.max(bulanDana, bulanUsia);
+    const t = BULAN_SKRG + (isFinite(bulan) ? bulan : 0);
+    const siap = isFinite(bulan) ? `${MONTHS[t % 12]} ${TAHUN_SKRG + Math.floor(t / 12)}` : "belum terhitung";
+    const usiaAkad = isFinite(bulan) ? Math.floor(c.age + bulan / 12) : null;
+    return {h, subsidi, dp, bunga, maxTenor, tenor, cicilan, rasio, status, cicilanMax, hargaMax, danaAwal, sisa, nabung, kurang, bulan, bulanUsia, siap, usiaAkad, usiaLunas: usiaAkad === null ? null : usiaAkad + tenor};
+  }
+  function jawabLokal(q, r, c) {
+    const t = q.toLowerCase();
+    if (/cepat|kapan|lama/.test(t)) return `Sekarang perkiraan siapmu ${r.siap}. Biar lebih cepat: naikkan setoran ke ${rpShort(r.nabung + 300000)} per bulan, tukar Poin Rumah ke Dana Siap Akad, atau turunkan target rumah ke sekitar ${rpShort(Math.min(c.harga, r.hargaMax))}.`;
+    if (/subsidi|komersial|flpp/.test(t)) return r.subsidi ? `Dengan harga ${rpShort(c.harga)} dan gaji ${rpShort(c.gaji)}, simulasi ini masuk kisaran rumah subsidi (asumsi demo: bunga tetap 5%, DP mulai 1%). Syarat resminya tetap perlu dicek saat pengajuan.` : `Simulasi ini masuk KPR komersial, karena harga di atas Rp185 jt atau gaji di atas Rp8 jt (asumsi demo). Bunganya diasumsikan 8% dan DP minimal 5%.`;
+    if (/cicilan|bulan|rasio|berat|aman/.test(t)) return `Cicilanmu sekitar ${rp(r.cicilan)} per bulan. Ditambah cicilan lain, totalnya ${Math.round(r.rasio * 100)}% dari gaji. Batas aman yang dipakai di sini 30%, jadi statusnya ${r.status[0].toLowerCase()}.`;
+    if (/rumah apa|harga|maksimal|mampu/.test(t)) return `Dengan cicilan paling banyak 30% gaji, rumah yang aman untukmu sekitar ${rpShort(r.hargaMax)} dengan DP ${r.dp}% dan tenor ${r.tenor} tahun.`;
+    return `Ringkasnya: rumah ${rpShort(c.harga)}, cicilan ${rp(r.cicilan)} per bulan (${r.status[0].toLowerCase()}), dana awal ${rpShort(r.danaAwal)}, perkiraan siap ${r.siap}. Tanya soal cicilan, subsidi, atau cara biar lebih cepat.`;
+  }
 
   /* ---------- router ---------- */
   const app = document.getElementById("app");
@@ -228,7 +310,7 @@
     return `<div class="cards">
       <div class="bcard">${swirl()}${hexes("purple")}
         <span class="lbl">Saldo Rekening Utama</span>
-        <button class="atur" data-act="demo" data-t="Atur kartu">${I.pen} Atur</button>
+        <button class="atur" data-act="atur">${I.pen} Atur</button>
         <div class="amt"><span>Rp</span><span class="${S.hide ? "mask" : ""}">${S.hide ? "**********" : Math.round(S.balance).toLocaleString("id-ID")}</span>
           <button class="eye" data-act="hide" aria-label="${S.hide ? "Tampilkan saldo" : "Sembunyikan saldo"}">${S.hide ? I.eyeOff : I.eye}</button></div>
         <div class="no">${p.acct}<button data-act="copy" aria-label="Salin nomor rekening contoh" style="display:grid">${I.copy}</button></div>
@@ -253,13 +335,14 @@
     const rows = {
       R: [[gi("teal", "26"), "Nabung Misi 26 Hari", "Rp2.000 tiap hari", true, "misi26"]],
       U: [[gi("red", "house"), "Bayar sewa hunian", rp(S.sewa) + " · tiap tanggal 1", true, "sewa"]],
-      M: [[asset("m-transfer"), "Gajian Mampir", "Gaji dari bank lain · tanggal 25", S.auto.gajian, "siapkpr"],
+      M: [[gi("blue", "inbox"), "Gajian Mampir", "Gaji dari bank lain · tanggal 25", S.auto.gajian, "siapkpr"],
           [gi("purple", "key"), "Setoran Dana Siap Akad", rp(600000) + " · tanggal 26", S.auto.dana, "siapkpr"],
           [asset("m-pembayaran"), "Tagihan listrik", "Sekitar Rp215.000 · tanggal 20", S.auto.tagihan, "siapkpr"]],
       A: [[gi("purple", "key"), "Setoran Dana Siap Akad", rp(1000000) + " · tanggal 26", true, "ceksiap"]],
       H: [[gi("amber", "house"), "Cicilan KPR", rp(1120000) + " · tanggal 10", true, "rumahsaya"],
           [asset("m-pembayaran"), "Tagihan rumah", `${Object.values(S.tagihan).filter(Boolean).length} dari 4 otomatis`, true, "rumahsaya"]]
     }[k];
+    Object.entries(S.extra).forEach(([key, on]) => { const x = EXTRA_AUTO[key]; if (x && on) rows.push([x[2](), x[0], x[1], true, x[3]]); });
     return rows.map(([ic, t, s, on, r]) => `<button class="auto-row" data-go="${r}">${ic}<span><b>${t}</b><small>${s}</small></span><span class="${on ? "on" : "off"}">${on ? "Aktif" : "Mati"}</span></button>`).join("");
   }
 
@@ -365,36 +448,36 @@
         <div class="hhead">${blueBg()}
           <div class="top"><img src="assets/kit/logo-bale-putih.png" alt="balé by BTN"><button class="bell" data-act="notif" aria-label="Notifikasi">${I.bell}<i></i></button></div>
           <div class="greet">Selamat ${greet()}, <b>${p.full}</b></div>
-          <button class="pts-pill" data-go="poin">${ptsHex()} ${S.points.toLocaleString("id-ID")} <small>Poin</small> ${I.chev}</button>
+          <button class="pts-pill" data-go="poin" data-tour="poin-pill">${ptsHex()} ${S.points.toLocaleString("id-ID")} <small>Poin</small> ${I.chev}</button>
           ${homeCards(k)}
         </div>
         <div class="hsheet">
           <div class="wcard">
             <div class="wc-head"><img src="assets/kit/n-home.png" alt=""><b>Transaksi BulananKu</b><button class="lihat" data-go="${p.feature}">Lihat Semua <span class="cbtn">${I.right}</span></button></div>
             <div style="margin-top:6px">${autoList(k)}</div>
-            <div class="empty" style="margin-top:4px"><button data-act="demo" data-t="Tambah Transaksi Otomatis">Tambah Transaksi Otomatis</button></div>
+            <div class="empty" style="margin-top:4px"><button data-act="addauto">Tambah Transaksi Otomatis</button></div>
           </div>
           <div class="wcard"><div class="menu">
-            <button data-act="demo" data-t="Transfer">${fun("ic-transfer")}Transfer</button>
-            <button data-go="tagihan">${fun("ic-pembayaran")}Pembayaran</button>
-            <button data-act="demo" data-t="Pembelian">${fun("ic-pembelian")}Pembelian</button>
-            <button data-act="demo" data-t="Top-up e-wallet">${fun("ic-topup")}Top-up</button>
-            <button data-go="poin">${fun("ic-poin")}Bale Poin</button>
-            <button data-act="demo" data-t="Pinjaman dan KPR">${fun("ic-pinjaman")}Pinjaman</button>
-            <button data-go="journey"><span class="new">BARU</span>${fun("ic-rumah")}RUMAH</button>
-            <button data-act="semua">${fun("ic-lainnya")}Semua Menu</button>
+            <button data-go="transfer">${ico("ic-transfer", asset("m-transfer"))}Transfer</button>
+            <button data-go="tagihan">${ico("ic-pembayaran", asset("m-pembayaran"))}Pembayaran</button>
+            <button data-go="beli" data-tab="pulsa">${ico("ic-pembelian", asset("m-pembelian"))}Pembelian</button>
+            <button data-go="beli" data-tab="ewallet">${ico("ic-topup", gi("teal", "wallet"))}Top-up</button>
+            <button data-go="poin">${ico("ic-poin", asset("m-poin"))}Bale Poin</button>
+            <button data-go="pinjaman">${ico("ic-pinjaman", gi("navy", "coin"))}Pinjaman</button>
+            <button data-go="journey" data-tour="menu-rumah"><span class="new">BARU</span>${ico("ic-rumah", gi("red", "house"))}RUMAH</button>
+            <button data-act="semua">${ico("ic-lainnya", asset("m-semua"))}Semua Menu</button>
           </div></div>
           <button class="bn bn-rumah" data-go="journey"><span class="bn-copy"><span class="tag">FITUR BARU</span><b>RUMAH balé</b><p>Transaksi harianmu, ujungnya rumah pertama.</p></span><img class="hero" src="assets/img/rumah-hero.webp" alt=""></button>
-          <button class="bn" data-act="demo" data-t="balé pinjam"><span class="bn-copy"><img src="assets/kit/logo-pinjam-putih.png" alt="balé pinjam"><p>Solusi finansial untuk wujudkan rencana besarmu</p></span><span class="cw">${I.right}</span></button>
+          <button class="bn" data-go="pinjaman"><span class="bn-copy"><img src="assets/kit/logo-pinjam-putih.png" alt="balé pinjam"><p>Solusi finansial untuk wujudkan rencana besarmu</p></span><span class="cw">${I.right}</span></button>
 
           <div class="stitle"><h3>Langkah Rumah</h3><button data-go="journey">Lihat tahap <span class="cbtn">${I.right}</span></button></div>
-          <button class="wcard" data-go="journey">
+          <button class="wcard" data-go="journey" data-tour="langkah">
             <div class="lr">${house(S.lr)}<div>${stageChip(k)}<h4>${st.tag}</h4><p>${st.next}</p></div></div>
             <div class="lr-stages">${ORDER.map(x => `<span class="${x === k ? "now" : ORDER.indexOf(x) < ORDER.indexOf(k) ? "done" : ""}">${x}</span>`).join("")}</div>
           </button>
           ${FEATURE_CARD[k]()}
           <div class="stitle"><h3>Harian Jadi Rumah</h3><button data-go="poin">${S.points.toLocaleString("id-ID")} poin <span class="cbtn">${I.right}</span></button></div>
-          <div class="wcard" style="padding-top:6px;padding-bottom:6px">${missionsFor(k)}</div>
+          <div class="wcard" data-tour="misi" style="padding-top:6px;padding-bottom:6px">${missionsFor(k)}</div>
           <p class="small-print" style="padding:16px 6px 10px">Prototipe konsep tim MIST. Nama, saldo, dan nomor rekening adalah contoh. Program dan angka berstatus usulan tim.</p>
         </div>
       </div>${nav("home")}`;
@@ -411,21 +494,21 @@
           <div style="padding:0 14px">${lineChart(yr)}</div>
           <div class="totals"><div><b>${rpk(tin)}</b><span class="tpill in">${I.dn.replace("<svg", '<svg width="15" height="15"')} Pendapatan</span></div>
             <div><b>${rpk(tout)}</b><span class="tpill out">${I.up.replace("<svg", '<svg width="15" height="15"')} Pengeluaran</span></div></div>
-          <div class="pad" style="margin-top:22px"><div class="card rumah-tip">${fun("arus-kas-rumah", "fi big")}<div><b>Ke rumah tahun ini: ${rpShort(toRumah * 12)}</b><p>Bagian dari pengeluaranmu yang mengalir ke ${k === "H" ? "cicilan dan tagihan rumah" : k === "U" ? "sewa hunian" : k === "R" ? "tabungan Misi 26 Hari" : "Dana Siap Akad"}. Fitur ini usulan RUMAH balé.</p></div></div></div>
+          <div class="pad" style="margin-top:22px"><div class="card rumah-tip" data-tour="ke-rumah">${ico("arus-kas-rumah", gi("navy", "flow"), "fi big")}<div><b>Ke rumah tahun ini: ${rpShort(toRumah * 12)}</b><p>Bagian dari pengeluaranmu yang mengalir ke ${k === "H" ? "cicilan dan tagihan rumah" : k === "U" ? "sewa hunian" : k === "R" ? "tabungan Misi 26 Hari" : "Dana Siap Akad"}. Fitur ini usulan RUMAH balé.</p></div></div></div>
           <div class="pad"><p style="font-size:14px;font-weight:600;color:#A9B9D4;margin:20px 0 14px">Arus Kas</p>
           ${yr.slice().reverse().slice(0, 3).map((d, i) => `<div class="mcard"><div class="h">${I.calFill} ${MONTHS_FULL[11 - i]} - 2026</div>
             <div class="v"><span><i class="arr in">↓</i>${rpk(d.in)}</span><span><i class="arr out">↑</i>${rpk(d.out)}</span></div></div>`).join("")}
           <button class="btn btn-line" style="margin-top:16px" data-go="riwayat">Lihat riwayat transaksi</button></div>`;
       } else {
-        const d = yr[11], f = a.mode === "tanggal" ? .24 : 1;
+        const d = yr[a.m], f = a.mode === "tanggal" ? .24 : 1;
         const vin = Math.round(d.in * f / 1000) * 1000, vout = Math.round(d.out * f / 1000) * 1000;
         const cats = akCats(k, vout, f), src = akSrc(k).map(([n, x], i) => [n, Math.round(vin * x / 1000) * 1000, ["#2E9E57", "#7CC48A", "#BFE8C9"][i]]);
         const parts = a.filter === "pendapatan" ? src : a.filter === "pengeluaran" ? cats.map((c, i) => [c[0], c[1], CAT_COLORS[i], c[2]]) : [["Pendapatan", vin, "#2E9E57"], ["Pengeluaran", vout, "#D9433C"]];
         const tot = parts.reduce((s, x) => s + x[1], 0) || 1;
-        const range = a.mode === "tanggal" ? "14 Desember 2026 - 20 Desember 2026" : "Desember 2026";
+        const range = a.mode === "tanggal" ? `14 ${MONTHS_FULL[a.m]} 2026 - 20 ${MONTHS_FULL[a.m]} 2026` : `${MONTHS_FULL[a.m]} 2026`;
         const sisih = Math.round(vout * .05 / 50000) * 50000 || 50000;
         body = `<div class="ak-panel" style="padding-top:0"><p class="lbl2" style="margin-top:0">${a.mode === "tanggal" ? "Pilih Tanggal" : "Pilih Bulan"}</p>
-            <button class="datef" data-act="demo" data-t="Pilih ${a.mode === "tanggal" ? "tanggal" : "bulan"}">${range}${I.cal}</button></div>
+            <button class="datef" data-act="pickmonth">${range}${I.cal}</button></div>
           <div class="seg2">${[["semua", "Semua"], ["pendapatan", "Pendapatan"], ["pengeluaran", "Pengeluaran"]].map(([v, t]) => `<button class="${a.filter === v ? "on" : ""}" data-act="akf" data-v="${v}">${t}</button>`).join("")}</div>
           <div class="pad" style="margin-top:22px"><div class="selisih">
             <small>${a.filter === "semua" ? "Selisih Arus Kas :" : a.filter === "pendapatan" ? "Total Pendapatan :" : "Total Pengeluaran :"}</small>
@@ -443,7 +526,7 @@
       <div class="scroll">
         <div class="ak-panel">${housePattern()}
           <p class="lbl">Pilih Rekening :</p>
-          <button class="acct" data-act="demo" data-t="Pilih rekening">${avatar(k, 42)}<span style="min-width:0"><b>${p.full}</b><small>Tabungan contoh - ${p.acct.replace(/-/g, " ")}</small></span>${I.down}</button>
+          <button class="acct" data-act="pickacct">${avatar(k, 42)}<span style="min-width:0"><b>${p.full}</b><small>Tabungan contoh - ${p.acct.replace(/-/g, " ")}</small></span>${I.down}</button>
           <div class="seg">${tabs.map(([v, t]) => `<button class="${a.mode === v ? "on" : ""}" data-act="akm" data-v="${v}">${t}</button>`).join("")}</div>
         </div>
         ${body}
@@ -470,7 +553,7 @@
           <img src="assets/img/rumah-hero.webp" alt="" style="width:120px;height:auto;flex:none">
         </div>
         ${sec("Lima tahap", `<span>Ketuk untuk melihat</span>`)}
-        <div class="journey">${ORDER.map((x, i) => `<div class="jstep${x === k ? " now" : ""}${i > ki ? " locked" : ""}">
+        <div class="journey" data-tour="tahap">${ORDER.map((x, i) => `<div class="jstep${x === k ? " now" : ""}${i > ki ? " locked" : ""}">
             ${stageIcon(x)}
             <button class="jc" data-go="${PERSONAS[x].feature}" data-switch="${x}">
               <b>${STAGES[x].name}</b> ${i < ki ? '<span class="chip st-R" style="margin-left:4px">Selesai</span>' : x === k ? '<span class="chip st-U" style="margin-left:4px">Sekarang</span>' : ""}
@@ -488,7 +571,7 @@
       <div class="scroll">
         ${banner("hero-misi26")}
         ${lead("Sekolah Juara", `${S.stamps} dari 26 stempel`, "Nabung mulai Rp1.000 sehari dapat satu stempel. Kamu punya 30 hari, jadi boleh bolong 4 hari.", stageChip("R"))}
-        <div class="pad" style="margin-top:16px"><div class="card">
+        <div class="pad" style="margin-top:16px"><div class="card" data-tour="stempel">
           <div class="kv"><span>Hari ke</span><b>${S.stampDay} dari 30</b></div>
           <div class="kv"><span>Sisa waktu</span><b>${left} hari</b></div>
           <div class="stamps">${Array.from({length: 26}, (_, i) => {
@@ -499,7 +582,7 @@
               : `<button class="btn btn-primary" data-act="stamp">Nabung Rp2.000 hari ini</button>`}</div>
         </div></div>
         ${sec("Hadiah stempel 1, 13, 26")}
-        <div class="pad"><div class="card" style="padding-top:4px;padding-bottom:4px">
+        <div class="pad"><div class="card" data-tour="hadiah" style="padding-top:4px;padding-bottom:4px">
           ${[["Kuota internet 5 GB", "Stempel ke-1", "Diambil", "teal"], ["Voucher makan dan minum", "Stempel ke-13", S.stamps >= 13 ? "Siap" : "2 lagi", "pink"], ["Saldo tabungan, diskon konser, bioskop, atau top-up game", "Stempel ke-26", "Utama", "purple"]]
             .map(([t, s, r, c], i) => `<div class="mission">${fun(["hadiah-kuota", "hadiah-makan", "hadiah-utama"][i], "fi rw")}<span><b>${t}</b><small>${s}</small></span><span class="pts">${r}</span></div>`).join("")}
         </div></div>
@@ -507,12 +590,12 @@
         <div class="pad"><div class="card">
           <b style="font-size:13.5px;color:var(--navy)">Ajak 2 teman sekelas</b>
           <p style="font-size:12px;color:var(--ink-soft);line-height:1.5;margin-top:4px">Kalau kalian bertiga tembus 13 stempel, semua dapat bonus kuota.</p>
-          <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><span class="chip st-R">Raka 11</span><span class="chip st-U">Tia 9</span><button class="pill" data-act="demo" data-t="Undang teman">+ Undang</button></div>
+          <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><span class="chip st-R">${PERSONAS[S.persona].first} ${S.stamps}</span>${S.friends.map(([n, v]) => `<span class="chip st-U">${n} ${v}</span>`).join("")}<button class="pill" data-act="invite">+ Undang</button></div>
         </div></div>
-        ${sec("Kelas Rumah 30 Detik", `<button data-act="demo" data-t="Kuis">Kuis</button>`)}
-        <div class="pad"><div class="card" style="padding-top:4px;padding-bottom:4px">
+        ${sec("Kelas Rumah 30 Detik", `<button data-act="kuis">Kuis +30 poin</button>`)}
+        <div class="pad"><div class="card" data-tour="kelas" style="padding-top:4px;padding-bottom:4px">
           ${["Kenapa nabung di bank, bukan celengan?", "QRIS di kantin: aman nggak?", "Rumah pertama itu harganya berapa?"].map((t, i) =>
-            `<button class="ep" data-act="demo" data-t="Video 30 detik">${gi(["teal", "blue", "pink"][i], "play")}<span><small>Video 30 detik</small><b>${t}</b></span>${I.chev}</button>`).join("")}
+            `<button class="ep" data-act="kelas" data-i="${i}">${S.kelas[i] ? gi("teal", "check") : gi(["teal", "blue", "pink"][i], "play")}<span><small>Video 30 detik${S.kelas[i] ? " · ditonton" : " · +10 poin"}</small><b>${t}</b></span>${I.chev}</button>`).join("")}
         </div></div>
         <div class="pad" style="margin-top:14px"><div class="card card-blue" style="padding:14px 16px">
           <b style="font-size:13.5px">Izin orang tua sekali saja</b>
@@ -529,7 +612,7 @@
       <div class="scroll">
         ${banner("hero-sewa")}
         ${lead("Seri edukasi", "Sewa segini, cicilan rumah segitu.", "Geser angka sewa bulananmu. Kami bandingkan dengan cicilan rumah subsidi dengan asumsi demo.", stageChip("U"))}
-        <div class="pad" style="margin-top:16px"><div class="card">
+        <div class="pad" style="margin-top:16px"><div class="card" data-tour="sewa-sim">
           <div class="kv"><span>Sewa per bulan</span><b>${rp(S.sewa)}</b></div>
           <input class="range" type="range" min="500000" max="3000000" step="50000" value="${S.sewa}" data-input="sewa" aria-label="Sewa per bulan">
           <div class="range-labels"><span>Rp500 rb</span><span>Rp3 jt</span></div>
@@ -543,21 +626,21 @@
           <p style="font-size:11px;color:var(--muted);margin-top:8px">Asumsi demo: rumah ${rpShort(c.harga)}, DP 1%, bunga tetap 5%, tenor 20 tahun.</p>
         </div></div>
         ${sec("Episode", `<span>${S.episodes} dari 6 selesai</span>`)}
-        <div class="pad"><div class="card" style="padding-top:4px;padding-bottom:4px">
+        <div class="pad"><div class="card" data-tour="episode" style="padding-top:4px;padding-bottom:4px">
           ${["Biaya hunian itu apa saja", "Sewa atau beli: hitung jujur", "DP itu sebenarnya berapa", "Cicilan dan tenor", "Syarat KPR subsidi", "Simulasi: sewamu jadi cicilan"].map((t, i) => {
             const done = i < S.episodes;
             return `<button class="ep" data-act="ep" data-i="${i}">${done ? gi("teal", "check") : gi("blue", "play")}<span><small>Episode ${i + 1} · 45 detik</small><b>${t}</b></span>${I.chev}</button>`;
           }).join("")}
         </div></div>
         ${sec("Kampus Pass", `<span class="chip st-R">Aktif bulan ini</span>`)}
-        <div class="pad"><div class="card card-blue">
+        <div class="pad"><div class="card card-blue" data-tour="kampus">
           <img src="assets/fun/kampus-pass.webp" alt="" style="float:right;width:84px;height:84px;margin:-6px -4px 0 8px;object-fit:contain">
           <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">Kampus Pass</b><span class="chip" style="background:#fff;color:var(--blue)">Kuartal 1</span></div>
           <p style="font-size:12px;opacity:.9;margin-top:6px;line-height:1.5">Benefit mitra bergilir tiap kuartal, hanya untuk yang aktif bertransaksi bulan ini. Contoh: diskon kopi dekat kampus, potongan langganan musik.</p>
           <div class="kv" style="margin-top:8px"><span style="color:rgba(255,255,255,.75)">Transaksi bulan ini</span><b>6 dari 6</b></div>
         </div></div>
         <div class="pad" style="margin-top:12px"><div class="card" style="padding-top:2px;padding-bottom:2px">
-          <button class="row-btn" data-act="demo" data-t="Bayar sewa hunian">${gi("red", "house")}<span><b>Bayar sewa hunian</b><small>Ke pemilik atau lewat platform sewa. Dapat Poin Rumah.</small></span>${I.chev}</button>
+          <button class="row-btn" data-act="paysewa">${gi("red", "house")}<span><b>Bayar sewa hunian</b><small>Ke pemilik atau lewat platform sewa. Dapat Poin Rumah.</small></span>${I.chev}</button>
           <button class="row-btn" data-go="poin">${asset("m-poin")}<span><b>Poin Rumah</b><small>${S.points.toLocaleString("id-ID")} poin, jembatanmu ke tahap Menabung</small></span>${I.chev}</button>
         </div></div>
         <div class="spacer"></div>
@@ -570,23 +653,23 @@
       return `${topbar("Setahun Siap KPR")}
       <div class="scroll">
         ${banner("hero-siapkpr")}
-        <div class="pad" style="margin-top:16px"><div class="card card-blue" style="padding:16px 18px">
+        <div class="pad" style="margin-top:16px"><div class="card card-blue" data-tour="dana" style="padding:16px 18px">
           <div style="display:flex;align-items:center;gap:10px"><span class="gico g-purple" style="width:40px;height:40px;box-shadow:0 0 0 3px rgba(255,255,255,.9)">${G.key}</span>
             <div><small style="font-size:12px;opacity:.9">Dana Siap Akad</small><div class="big-num" style="font-size:24px">${rp(S.dana)}</div></div></div>
           <div class="bar" style="margin-top:14px"><i style="width:${clamp(pct, 0, 100)}%"></i></div>
-          <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:8px;opacity:.95"><span>${Math.round(pct)}% dari ${rpShort(S.danaTarget)}</span><span>Perkiraan siap: Jul 2027</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-top:8px;opacity:.95"><span>${Math.round(pct)}% dari ${rpShort(S.danaTarget)}</span><span>Perkiraan siap: ${hitung(S.calc).siap}</span></div>
         </div></div>
-        <div class="pills" style="margin-top:12px"><button class="pill" data-go="gajisegini">Gaji Segini ${I.right}</button><button class="pill" data-go="poin">Tukar Poin ${I.right}</button><button class="pill" data-go="aruskas">Arus Kas ${I.right}</button></div>
-        ${sec("Kunci Akad", `<span class="chip st-M">${S.kunci} dari 12 setoran</span>`)}
+        <div class="pills" style="margin-top:12px"><button class="pill" data-go="gajisegini">Kalkulator Rumah ${I.right}</button><button class="pill" data-go="poin">Tukar Poin ${I.right}</button><button class="pill" data-go="aruskas">Arus Kas ${I.right}</button></div>
+        <div data-tour="kunci">${sec("Kunci Akad", `<span class="chip st-M">${S.kunci} dari 12 setoran</span>`)}
         <div class="pad" style="margin-bottom:10px"><img class="fhero" src="assets/fun/hero-kunci.webp" alt="" style="height:120px"></div>
         <div class="pad"><div class="card">
           <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:5px">${Array.from({length: 12}, (_, i) => `<span style="aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:600;${i < S.kunci ? "background:linear-gradient(150deg,#B271FF,#7A3CF0);color:#fff" : "border:1.5px dashed #CFDBEA;color:var(--muted)"}">${i + 1}</span>`).join("")}</div>
           <p style="font-size:12.5px;margin-top:12px;line-height:1.55;color:#2B3245">Setelah 12 setoran bulanan, kamu memegang <b style="color:var(--blue)">bebas biaya provisi, administrasi, dan appraisal</b> saat akad KPR.</p>
           <p style="font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45">Bulan bolong hanya menunda hitungan. Hak hangus kalau 3 bulan berturut-turut tanpa setoran. Usulan tim, perlu dikalibrasi.</p>
-        </div></div>
+        </div></div></div>
         ${sec("Atur sekali, jalan sendiri")}
-        <div class="pad"><div class="card" style="padding-top:2px;padding-bottom:2px">
-          ${[["gajian", "Gajian Mampir", "Gaji dari bank lain mampir ke sini tiap tanggal 25", asset("m-transfer")],
+        <div class="pad"><div class="card" data-tour="otomatis" style="padding-top:2px;padding-bottom:2px">
+          ${[["gajian", "Gajian Mampir", "Gaji dari bank lain mampir ke sini tiap tanggal 25", gi("blue", "inbox")],
              ["dana", "Setoran ke Dana Siap Akad", rp(600000) + " sehari setelah gajian", gi("purple", "key")],
              ["tagihan", "Tagihan bulanan", "Listrik, air, dan pulsa dari sini, dapat Poin Rumah", asset("m-pembayaran")]]
             .map(([key, t, s, ic]) => `<div class="row-btn">${ic}<span><b>${t}</b><small>${s}</small></span>
@@ -596,26 +679,125 @@
       </div>`;
     },
 
-    /* ----- A: Gaji Segini (hitungan lokal) ----- */
+    /* ----- Kalkulator Rumah (hitungan lokal, asisten Gemini bila aktif) ----- */
     gajisegini: () => {
-      const r = gajiCalc(S.gaji);
-      return `${topbar("Gaji Segini Bisa Rumah Apa?")}
-      <div class="scroll"><div class="pad" style="padding-top:16px">
-        <div class="ai-row"><img class="asisten" src="assets/fun/asisten.webp" alt=""><div class="ai-bubble">Halo ${PERSONAS[S.persona].first}! Berapa gaji bersihmu per bulan? Geser saja, angkanya cuma dihitung di layar ini.</div></div>
-        <div class="card" style="margin:14px 0">
-          <div class="kv"><span>Gaji bersih per bulan</span><b>${rp(S.gaji)}</b></div>
-          <input class="range" type="range" min="3000000" max="15000000" step="100000" value="${S.gaji}" data-input="gaji" aria-label="Gaji bersih per bulan">
-          <div class="range-labels"><span>Rp3 jt</span><span>Rp15 jt</span></div>
+      const k = S.persona, c = S.calc, r = hitung(c), h = r.h, p = PERSONAS[k];
+      if (S.aiReady === null) cekAI();
+      const slider = (f, label, val, min, max, step, l1, l2) => `<div class="calc-in"><div class="kv"><span>${label}</span><b>${val}</b></div>
+          <input class="range" type="range" min="${min}" max="${max}" step="${step}" value="${c[f]}" data-input="calc.${f}" aria-label="${label}">
+          <div class="range-labels"><span>${l1}</span><span>${l2}</span></div></div>`;
+      const chips = (f, opts, fmt) => `<div class="chips">${opts.map(([v, dis]) => `<button class="chipbtn${c[f] === v ? " on" : ""}" data-act="cset" data-f="${f}" data-v="${v}"${dis ? " disabled" : ""}>${fmt(v)}</button>`).join("")}</div>`;
+      const st = r.status[1];
+      return `${topbar("Kalkulator Rumah")}
+      <div class="scroll">
+        <div class="pad" style="padding-top:16px">
+        <div class="ai-row">${ico("asisten", gi("purple", "calc"), "asisten")}<div class="ai-bubble">Halo ${p.first}! Angka di bawah aku isi dari riwayat transaksimu 12 bulan terakhir. Geser kalau mau coba skenario lain.</div></div>
+
+        <div class="card calc-src" data-tour="kalk-riwayat" style="margin-top:14px">
+          <div class="calc-h">${gi("navy", "receipt")}<b>Dibaca dari riwayat transaksi</b></div>
+          <div class="kv"><span>Pendapatan rata-rata</span><b>${rp(r5(h.masuk, 1000))}</b></div>
+          <div class="kv"><span>Pengeluaran rutin</span><b>${rp(r5(h.rutin, 1000))}</b></div>
+          ${h.tabungRumah ? `<div class="kv"><span>Sudah disisihkan untuk rumah</span><b>${rp(h.tabungRumah)}</b></div>` : ""}
+          ${h.biayaRumah ? `<div class="kv"><span>${k === "U" ? "Sewa hunian" : "Cicilan KPR berjalan"}</span><b>${rp(h.biayaRumah)}</b></div>` : ""}
+          <div class="kv"><span>${k === "H" ? "Bantalan Cicilan" : k === "R" ? "Tabungan Misi 26 Hari" : k === "U" ? "Nilai Poin Rumah" : "Dana Siap Akad"}</span><b>${rp(h.punya)}</b></div>
+          <button class="linkbtn" data-act="calc-reset">Isi ulang dari riwayat</button>
         </div>
-        <div class="ai-row"><div class="ai-bubble me">Gajiku ${rpShort(S.gaji)}, bisa rumah apa?</div></div>
-        <div class="ai-row" style="margin-top:10px"><span class="gico g-blue">AI</span><div class="ai-bubble">
-          Dengan cicilan paling banyak sepertiga gaji (<b>${rp(r.cicilan)}</b>), kisaran rumahmu sekitar <b>${rpShort(r.lo)} sampai ${rpShort(r.hi)}</b>.<br><br>
-          ${r.subsidi ? "Masuk kisaran rumah subsidi. Cek dulu syarat usia dan penghasilannya di Cek Siap KPR." : "Kisaran ini di atas rumah subsidi, jadi pilihanmu KPR non-subsidi."}<br><br>
-          Untuk DP dan biaya akad, siapkan sekitar <b>${rpShort(r.dana)}</b>. Kalau disisihkan ${rpShort(r.dana / 12)} per bulan, setahun selesai.
-        </div></div>
-        <div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-line" data-go="ceksiap">Cek Siap KPR</button><button class="btn btn-primary" data-act="settarget">Jadikan target</button></div>
-        <p class="small-print" style="padding:14px 0 0">Hitungan kasar untuk demo: bunga 5%, tenor 20 tahun, kisaran harga plus minus 10%. Bukan penawaran KPR.</p>
+
+        ${sec("Profil dan target")}
+        <div class="card">
+          ${slider("age", "Umur", `${c.age} tahun`, 16, 55, 1, "16", "55")}
+          ${slider("gaji", k === "R" || k === "U" ? "Perkiraan gaji saat KPR nanti" : "Gaji bersih per bulan", rp(c.gaji), 1000000, 25000000, 100000, "Rp1 jt", "Rp25 jt")}
+          ${slider("biaya", k === "R" || k === "U" ? "Pengeluaran rutin sekarang" : "Pengeluaran rutin per bulan", rp(c.biaya), 0, 15000000, 50000, "Rp0", "Rp15 jt")}
+          ${slider("lain", k === "H" ? "Cicilan berjalan (termasuk KPR)" : "Cicilan lain per bulan", rp(c.lain), 0, 6000000, 50000, "Rp0", "Rp6 jt")}
+          ${slider("harga", "Harga rumah target", rpShort(c.harga), 120000000, 1500000000, 5000000, "Rp120 jt", "Rp1,5 M")}
+          <div class="chips" style="margin-top:-2px">${[["Subsidi", 175000000], ["300 jt", 300000000], ["500 jt", 500000000], ["800 jt", 800000000]].map(([t, v]) => `<button class="chipbtn${c.harga === v ? " on" : ""}" data-act="cset" data-f="harga" data-v="${v}">${t}</button>`).join("")}</div>
+          <div class="calc-lbl">DP</div>
+          ${chips("dp", [[1, !r.subsidi], [5], [10], [20], [30]], v => v + "%")}
+          <div class="calc-lbl">Tenor <small>maks ${r.maxTenor} tahun di umurmu</small></div>
+          ${chips("tenor", [[10, 10 > r.maxTenor], [15, 15 > r.maxTenor], [20, 20 > r.maxTenor], [25, 25 > r.maxTenor], [30, 30 > r.maxTenor]], v => v + " th")}
+        </div>
+
+        ${sec("Hasil hitungan")}
+        <div class="card calc-res" data-tour="kalk-hasil">
+          ${k === "H" ? `<div class="calc-note">Kamu sudah punya KPR berjalan, jadi simulasi ini untuk rumah berikutnya dan cicilan KPR sekarang ikut dihitung.</div>` : ""}
+          ${k === "R" || k === "U" ? `<div class="calc-note">Saran setoran dihitung dari ${k === "R" ? "uang saku" : "kiriman dan sewa"} sekarang. Gaji di atas dipakai untuk menghitung cicilan nanti.</div>` : ""}
+          ${c.age < 21 ? `<div class="calc-note">KPR baru bisa diajukan mulai umur 21. Hitungan ini untuk persiapan nanti, ${Math.ceil(r.bulanUsia / 12)} tahun lagi.</div>` : ""}
+          <div class="calc-big"><div><small>Cicilan per bulan</small><b>${rp(r5(r.cicilan, 1000))}</b></div><span class="calc-st ${st}">${r.status[0]}</span></div>
+          <div class="calc-meter"><i class="${st}" style="width:${clamp(r.rasio * 100 / 0.5, 3, 100)}%"></i><em style="left:60%"></em></div>
+          <div class="calc-mlbl"><span>${Math.round(r.rasio * 100)}% dari gaji untuk cicilan</span><span>batas aman 30%</span></div>
+          <div class="kv"><span>Jenis</span><b>${r.subsidi ? "KPR subsidi (asumsi)" : "KPR komersial (asumsi)"}</b></div>
+          <div class="kv"><span>Bunga asumsi</span><b>${r.bunga * 100}% tetap · ${r.tenor} tahun</b></div>
+          <div class="kv"><span>Rumah yang aman untukmu</span><b>sampai ${rpShort(r.hargaMax)}</b></div>
+          <div class="kv"><span>Dana awal (DP ${r.dp}% + biaya akad)</span><b>${rpShort(r.danaAwal)}</b></div>
+          <div class="kv"><span>Masih kurang</span><b>${rpShort(r.kurang)}</b></div>
+          <div class="kv"><span>Saran setoran per bulan</span><b>${r.nabung ? rp(r.nabung) : "sisa gaji belum cukup"}</b></div>
+          <div class="calc-when">${I.calFill}<div><small>Perkiraan siap akad</small><b>${r.siap}</b>${r.usiaAkad !== null ? `<span>Umur ${r.usiaAkad} saat akad, lunas umur ${r.usiaLunas}</span>` : ""}</div></div>
+          <div style="display:flex;gap:10px;margin-top:14px"><button class="btn btn-line" data-go="ceksiap">Cek Siap KPR</button><button class="btn btn-primary" data-act="settarget">Jadikan target</button></div>
+        </div>
+
+        ${sec("Tanya asisten", S.aiReady ? `<span class="chip st-U">Gemini</span>` : "")}
+        <div class="card asisten-box" data-tour="asisten">
+          <div class="chat">${S.chat.length ? S.chat.map(m => m.me ? `<div class="ai-row me"><div class="ai-bubble me">${esc(m.me)}</div></div>`
+            : `<div class="ai-row">${gi("blue", "AI")}<div class="ai-bubble${m.pending ? " typing" : ""}">${m.pending ? "<i></i><i></i><i></i>" : esc(m.ai)}${m.src ? `<small class="src">${m.src}</small>` : ""}</div></div>`).join("")
+            : `<p class="muted-s">Pilih pertanyaan di bawah. Jawaban memakai angka hitunganmu di atas.</p>`}</div>
+          <div class="chips">${["Gimana biar lebih cepat siap?", "Cicilanku aman nggak?", "Subsidi atau komersial?", "Rumah apa yang cocok buatku?"].map(q => `<button class="chipbtn" data-act="ask" data-q="${q}">${q}</button>`).join("")}</div>
+          ${S.aiReady ? `<div class="ask-row"><input id="askq" class="ask-in" maxlength="300" placeholder="Tulis pertanyaan soal rumah..." aria-label="Pertanyaan untuk asisten"><button class="ask-send" data-act="ask-free" aria-label="Kirim">${G.send}</button></div>
+            <p class="muted-s" style="margin-top:8px">Pertanyaan dan angka simulasi di atas dikirim ke Gemini (Google) untuk dijawab. Jangan tulis data pribadi.</p>`
+            : `<p class="muted-s" style="margin-top:8px">${S.aiReady === false ? "Gemini belum aktif di situs ini, jadi jawaban dibuat otomatis dari hitungan di atas." : "Menyambungkan asisten..."}</p>`}
+        </div>
+        <p class="small-print" style="padding:14px 0 0">Hitungan kasar untuk demo. Batas subsidi, bunga, dan biaya akad adalah asumsi tim. Bukan penawaran KPR.</p>
         <div class="spacer"></div>
+      </div></div>`;
+    },
+
+    /* ----- Transfer (simulasi) ----- */
+    transfer: () => {
+      const to = TF_TO[S.tf.to];
+      return `${topbar("Transfer")}
+      <div class="scroll"><div class="pad" style="padding-top:16px">
+        <div class="card"><div class="kv"><span>Dari</span><b>Rekening utama contoh</b></div><div class="kv"><span>Saldo</span><b>${rp(S.balance)}</b></div></div>
+        ${sec("Penerima tersimpan")}
+        <div class="card" style="padding-top:2px;padding-bottom:2px">${TF_TO.map((t, i) => `<button class="row-btn pick${S.tf.to === i ? " on" : ""}" data-act="tf-to" data-i="${i}"><span class="av">${t[0].slice(0, 2).toUpperCase()}</span><span><b>${t[0]}</b><small>${t[1]}</small></span><span class="radio"></span></button>`).join("")}</div>
+        ${sec("Nominal")}
+        <div class="card">
+          <div class="big-num" style="color:var(--navy);font-size:26px">${rp(S.tf.amt)}</div>
+          <input class="range" type="range" min="10000" max="2000000" step="10000" value="${S.tf.amt}" data-input="tf.amt" aria-label="Nominal transfer">
+          <div class="chips">${[50000, 100000, 250000, 500000, 1000000].map(v => `<button class="chipbtn${S.tf.amt === v ? " on" : ""}" data-act="tf-amt" data-v="${v}">${rpShort(v)}</button>`).join("")}</div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:16px" data-act="tf-confirm">Lanjut ke ${to[0]}</button>
+        <p class="small-print" style="padding:12px 0 0">Simulasi. Penerima dan nomor rekening adalah contoh, tidak ada uang yang berpindah.</p>
+      </div></div>`;
+    },
+
+    /* ----- Pembelian dan Top-up (simulasi) ----- */
+    beli: () => {
+      const tabs = [["pulsa", "Pulsa"], ["data", "Paket data"], ["ewallet", "Top-up"], ["token", "Token listrik"]];
+      const items = BELI[S.beliTab];
+      return `${topbar(S.beliTab === "ewallet" ? "Top-up" : "Pembelian")}
+      <div class="scroll"><div class="pad" style="padding-top:14px">
+        <div class="seg" style="margin:0">${tabs.map(([v, t]) => `<button class="${S.beliTab === v ? "on" : ""}" data-act="beli-tab" data-v="${v}">${t}</button>`).join("")}</div>
+        <div class="card" style="margin-top:14px"><div class="kv"><span>${S.beliTab === "token" ? "ID pelanggan" : S.beliTab === "ewallet" ? "Dompet digital" : "Nomor HP"}</span><b>${S.beliTab === "token" ? "5300 0000 0001 (contoh)" : S.beliTab === "ewallet" ? "Akun contoh · 0812 0000 0000" : "0812 0000 0000 (contoh)"}</b></div></div>
+        <div class="prod">${items.map(([t, a], i) => `<button data-act="beli-pick" data-i="${i}"><b>${t}</b><small>${rp(a)}</small><em>+${Math.round(a / 10000)} poin</em></button>`).join("")}</div>
+        <div class="card card-blue" style="margin-top:16px"><b style="font-size:13.5px">Belanja harian ikut ke rumah</b><p style="font-size:12px;opacity:.9;margin-top:4px;line-height:1.5">Tiap Rp10.000 pembelian dapat 1 Poin Rumah. Usulan RUMAH balé.</p></div>
+        <div class="spacer"></div>
+      </div></div>`;
+    },
+
+    /* ----- Pinjaman dan KPR ----- */
+    pinjaman: () => {
+      const r = hitung(S.calc);
+      return `${topbar("Pinjaman")}
+      <div class="scroll"><div class="pad" style="padding-top:16px">
+        <button class="card card-blue" data-go="gajisegini" style="display:flex;gap:12px;align-items:center;text-align:left">${gi("purple", "calc")}<span style="flex:1"><b style="font-size:15px">Kalkulator Rumah</b><small style="display:block;font-size:12px;opacity:.9;margin-top:2px">Cicilan ${rp(r5(r.cicilan, 1000))} untuk rumah ${rpShort(S.calc.harga)} · siap ${r.siap}</small></span>${I.chev}</button>
+        ${S.kpr ? `<div class="card" style="margin-top:12px">${kprTimeline()}</div>` : ""}
+        ${sec("Produk")}
+        <div class="card" style="padding-top:2px;padding-bottom:2px">
+          <button class="row-btn" data-go="ceksiap">${gi("pink", "check")}<span><b>Cek Siap KPR</b><small>Enam hal yang dicek sebelum mengajukan</small></span>${I.chev}</button>
+          <button class="row-btn" data-act="info" data-k="subsidi">${gi("red", "percent")}<span><b>KPR subsidi</b><small>Untuk rumah pertama dengan harga terjangkau</small></span>${I.chev}</button>
+          <button class="row-btn" data-act="info" data-k="komersial">${gi("navy", "building")}<span><b>KPR komersial</b><small>Pilihan rumah lebih luas, DP mulai 5% (asumsi)</small></span>${I.chev}</button>
+          <button class="row-btn" data-act="info" data-k="pinjam"><img class="ai" src="assets/kit/logo-pinjam-putih.png" alt="" style="background:#1E5BB4;object-fit:contain;padding:8px"><span><b>balé pinjam</b><small>Pinjaman multiguna di aplikasi balé</small></span>${I.chev}</button>
+        </div>
+        <p class="small-print" style="padding:14px 0 0">Produk dan angka di prototipe adalah contoh dan asumsi tim.</p>
       </div></div>`;
     },
 
@@ -634,22 +816,23 @@
       <div class="scroll">
         ${banner("hero-ceksiap")}
         ${lead("Kampanye Kamu Bisa", "Nggak perlu nunggu mapan, cukup tahu kapan siap.", "", stageChip("A"))}
-        <div class="pad" style="margin-top:14px"><div class="card" style="display:flex;align-items:center;gap:14px">
+        <div class="pad" style="margin-top:14px"><div class="card" data-tour="cek-status" style="display:flex;align-items:center;gap:14px">
           <div style="width:74px;height:74px;border-radius:50%;background:conic-gradient(${status[1]} ${ok / 6 * 360}deg,#E2EAF4 0);display:grid;place-items:center;flex:none">
             <span style="width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:600;color:var(--navy)">${ok}/6</span></div>
           <div><small style="color:var(--muted);font-size:12px">Status kamu</small><div style="font-size:20px;font-weight:600;color:var(--navy)">${status[0]}</div>
           <small style="font-size:12px;color:var(--ink-soft)">${ok === 6 ? "Kamu bisa ajukan KPR sekarang." : `${6 - ok} hal lagi, perkiraan siap 3 bulan.`}</small></div>
         </div></div>
         ${sec("Enam hal yang dicek")}
-        <div class="pad"><div class="card" style="padding-top:4px;padding-bottom:4px">
+        <div class="pad"><div class="card" data-tour="cek-list" style="padding-top:4px;padding-bottom:4px">
           ${items.map(([t, s], i) => { const v = S.cek[i];
             return `<div class="check"><span class="ck ${v === true ? "ok" : v === "half" ? "half" : "no"}">${v === true ? "✓" : v === "half" ? "!" : i + 1}</span><span><b>${t}</b><small>${s}</small></span></div>`; }).join("")}
         </div></div>
         <div class="pad" style="margin-top:12px"><div class="card card-blue" style="display:flex;gap:12px;align-items:center">
-          ${fun("voucher-akad", "fi rw")}<div><b style="font-size:13.5px">Voucher Akad</b><div style="font-size:12px;opacity:.9;line-height:1.45;margin-top:2px">Hadiah dari tahap sebelumnya. Dipakai saat akad untuk potongan biaya.</div></div>
+          ${ico("voucher-akad", gi("pink", "key"), "fi rw")}<div><b style="font-size:13.5px">Voucher Akad</b><div style="font-size:12px;opacity:.9;line-height:1.45;margin-top:2px">Hadiah dari tahap sebelumnya. Dipakai saat akad untuk potongan biaya.</div></div>
         </div></div>
-        <div class="pad" style="margin-top:14px;display:flex;gap:10px">
-          <button class="btn btn-line" data-go="gajisegini">Gaji Segini</button>
+        ${S.kpr ? `<div class="pad" style="margin-top:12px"><div class="card">${kprTimeline()}</div></div>` : ""}
+        <div class="pad" data-tour="ajukan" style="margin-top:14px;display:flex;gap:10px">
+          <button class="btn btn-line" data-go="gajisegini">Kalkulator</button>
           <button class="btn btn-primary" data-act="ajukan">Ajukan KPR</button>
         </div>
         <p class="small-print">Batas tiap hal adalah usulan tim. Riwayat transaksi harian dipakai sebagai bahan pertimbangan, bukan jaminan persetujuan.</p>
@@ -658,32 +841,32 @@
 
     /* ----- H: Rumah Saya ----- */
     rumahsaya: () => {
-      const tg = [["listrik", "Listrik", 312000, gi("amber", "bolt")], ["air", "Air", 94000, gi("blue", "drop")], ["ipl", "Iuran lingkungan", 75000, gi("teal", "house")], ["internet", "Internet rumah", 330000, gi("purple", "wifi")]];
+      const tg = [["listrik", "Listrik", 312000, gi("amber", "bolt")], ["air", "Air", 94000, gi("blue", "drop")], ["ipl", "Iuran lingkungan", 75000, gi("teal", "users")], ["internet", "Internet rumah", 330000, gi("purple", "wifi")]];
       const on = Object.values(S.tagihan).filter(Boolean).length;
       return `${topbar("Rumah Saya")}
       <div class="scroll">
         ${banner("hero-rumahsaya")}
-        <div class="pad" style="margin-top:16px"><div class="card card-blue" style="padding:16px 18px">
+        <div class="pad" style="margin-top:16px"><div class="card card-blue" data-tour="cicilan" style="padding:16px 18px">
           <small style="font-size:11.5px;opacity:.9">Perumahan contoh · Blok C2 No. 7</small>
           <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px">
             <div><small style="font-size:12px;opacity:.9">Cicilan berikutnya</small><div class="big-num" style="font-size:24px">${rp(1120000)}</div><small style="font-size:11.5px;opacity:.9">10 Januari 2027 · autodebet</small></div>
             <div style="text-align:right"><small style="font-size:12px;opacity:.9">Tenor</small><div style="font-weight:600">5 / 240</div></div>
           </div>
         </div></div>
-        <div class="pills" style="margin-top:12px"><button class="pill" data-act="demo" data-t="Layanan rumah">Layanan rumah ${I.right}</button><button class="pill" data-act="siklus">Tabungan anak ${I.right}</button></div>
+        <div class="pills" style="margin-top:12px"><button class="pill" data-act="layanan">Layanan rumah ${I.right}</button><button class="pill" data-act="siklus">Tabungan anak ${I.right}</button></div>
         ${sec("Rumah Saya 90 Hari", `<span class="chip st-H">Bulan ${S.rs90} dari 3</span>`)}
         <div class="pad"><div class="card">
           <div class="bar"><i style="width:${S.rs90 / 3 * 100}%;background:var(--amber)"></i></div>
           <p style="font-size:12px;color:var(--ink-soft);margin-top:10px;line-height:1.5">Bayar dua tagihan rumah dari sini tiga bulan berturut-turut, dapat hadiah sekali di bulan ketiga.</p>
         </div></div>
         ${sec("Sekalian di sini", `<span>${on} dari 4 otomatis</span>`)}
-        <div class="pad"><div class="card" style="padding-top:2px;padding-bottom:2px">
+        <div class="pad"><div class="card" data-tour="tagihan-rumah" style="padding-top:2px;padding-bottom:2px">
           ${tg.map(([k, t, a, ic]) => `<div class="row-btn">${ic}<span><b>${t}</b><small>${rp(a)} · ${S.tagihan[k] ? "otomatis tiap bulan" : "belum diatur"}</small></span>
             <button class="toggle${S.tagihan[k] ? " on" : ""}" data-act="tg" data-k="${k}" aria-label="${t}" aria-pressed="${S.tagihan[k]}"></button></div>`).join("")}
         </div></div>
         ${sec("Bantalan Cicilan")}
-        <div class="pad"><div class="card" style="display:flex;gap:14px;align-items:center">
-          ${fun("bantalan", "fi big")}
+        <div class="pad"><div class="card" data-tour="bantalan" style="display:flex;gap:14px;align-items:center">
+          ${ico("bantalan", gi("teal", "shield"), "fi big")}
           <div><div style="font-weight:600;font-size:17px;color:var(--navy)">${rp(S.bantalan)}</div>
           <small style="font-size:12px;color:var(--ink-soft);line-height:1.45;display:block">Tabungan biasa dari sisa Dana Siap Akad. Bisa ditarik kapan saja. Target tiga kali cicilan.</small></div>
         </div></div>
@@ -703,10 +886,10 @@
           <div class="bar" style="margin-top:8px"><i style="width:${clamp(S.points / 3000 * 100, 3, 100)}%"></i></div></div>
         </div>
         <p style="font-size:12px;color:var(--ink-soft);margin-top:8px">Setara ${rp(val)} kalau ditukar ke Dana Siap Akad (nilai tukar usulan 1,2x).</p></div>
-        <div class="pills" style="margin-top:14px"><button class="pill on" data-act="tukar">Tukar ke Dana Siap Akad ${I.right}</button><button class="pill" data-go="journey">Langkah Rumah ${I.right}</button></div>
+        <div class="pills" style="margin-top:14px"><button class="pill on" data-act="tukar" data-tour="tukar">Tukar ke Dana Siap Akad ${I.right}</button><button class="pill" data-go="journey">Langkah Rumah ${I.right}</button></div>
         ${sec("Cara dapat poin")}
         <div class="pad"><div class="card" style="padding-top:2px;padding-bottom:2px">
-          ${[["Bayar QRIS", "1 poin tiap Rp1.000", `<img class="ai" src="assets/kit/n-qris.png" alt="">`], ["Tagihan bulanan", "1 poin tiap Rp10.000", asset("m-pembayaran")], ["Gajian Mampir", "50 poin tiap gajian", asset("m-transfer")], ["Setoran Dana Siap Akad", "1 poin tiap Rp10.000", gi("purple", "key")], ["Misi mingguan", "20 sampai 100 poin", gi("pink", "check")]]
+          ${[["Bayar QRIS", "1 poin tiap Rp1.000", `<img class="ai" src="assets/kit/n-qris.png" alt="">`], ["Tagihan bulanan", "1 poin tiap Rp10.000", asset("m-pembayaran")], ["Gajian Mampir", "50 poin tiap gajian", gi("blue", "inbox")], ["Setoran Dana Siap Akad", "1 poin tiap Rp10.000", gi("purple", "key")], ["Misi mingguan", "20 sampai 100 poin", gi("amber", "star")]]
             .map(([t, s, ic]) => `<div class="mission">${ic}<span><b>${t}</b><small>${s}</small></span></div>`).join("")}
         </div></div>
         <p class="small-print">Aturan poin dan nilai tukar adalah usulan tim MIST dan perlu dikalibrasi dengan data BTN.</p>
@@ -731,12 +914,12 @@
       const last = S.lastPay;
       return `<div class="screen success">
         <img class="succ-hero" src="assets/fun/hero-qris-sukses.webp" alt="">
-        <h1>Pembayaran berhasil</h1>
+        <h1>${last.title || "Pembayaran berhasil"}</h1>
         <div class="amt">${rp(last.amount)} ke ${esc(last.merchant)}</div>
         <div class="gain">
-          <div class="row"><span>Poin Rumah</span><b>+${last.pts} poin</b></div>
+          <div class="row"><span>Poin Rumah</span><b>${last.pts ? `+${last.pts} poin` : "Transfer tidak menambah poin"}</b></div>
           <div class="row"><span>Langkah Rumah</span><b>${Math.round(S.lr)}%${last.lrUp ? " ▲" : ""}</b></div>
-          <div class="row"><span>Misi hari ini</span><b>${last.mission}</b></div>
+          ${last.mission ? `<div class="row"><span>Misi hari ini</span><b>${last.mission}</b></div>` : ""}
         </div>
         <p style="font-size:12.5px;opacity:.85;margin:18px 30px 0;line-height:1.5">Transaksi harian yang sama, tapi ujungnya rumah pertama.</p>
         <div style="margin-top:auto;padding:20px;width:100%;display:flex;gap:10px">
@@ -752,8 +935,7 @@
           <span style="flex:1"><b style="font-size:15px;color:var(--blue-2);font-weight:500">Lihat Riwayat Pembayaran</b><small style="display:block;font-size:12.5px;color:var(--blue-2);margin-top:2px">Cek status pembayaran kamu di sini</small></span>${asset("m-pembayaran")}</button></div>
         ${sec("Tagihan rumah tangga")}
         <div class="pad"><div class="menu" style="row-gap:18px">
-          ${[["Listrik", gi("amber", "bolt")], ["Air", gi("blue", "drop")], ["Pulsa dan kuota", asset("m-lifestyle")], ["Internet dan TV", gi("purple", "wifi")], ["Iuran lingkungan", gi("teal", "house")]]
-            .map(([t, ic]) => `<button data-act="demo" data-t="Bayar ${t}">${ic}${t}</button>`).join("")}
+          ${Object.entries(BILLS).map(([key, b]) => `<button data-act="bill" data-k="${key}">${b[2]()}${b[0]}</button>`).join("")}
         </div></div>
         <div class="pad" style="margin-top:22px"><div class="card card-blue"><b style="font-size:13.5px">Tiap tagihan dapat Poin Rumah</b><p style="font-size:12px;opacity:.9;margin-top:4px;line-height:1.5">Atur sekali sebagai otomatis, lalu lupakan. Poinnya jalan terus. Usulan RUMAH balé.</p></div></div>
         <div class="spacer"></div>
@@ -795,7 +977,7 @@
   };
   function featureCard(route, k, title, line, pct, sub) {
     return `<div class="stitle"><h3>Program tahapmu</h3></div>
-      <button class="wcard" data-go="${route}">
+      <button class="wcard" data-go="${route}" data-tour="program">
         <div style="display:flex;align-items:center;gap:12px">${stageIcon(k)}<span style="flex:1;min-width:0"><b style="display:block;font-size:14px;font-weight:600;color:var(--navy)">${title}</b><small style="font-size:12px;color:var(--ink-soft)">${line}</small></span>${I.chev}</div>
         <div class="bar" style="margin-top:12px"><i style="width:${clamp(pct, 0, 100)}%"></i></div>
         <small style="display:block;margin-top:8px;color:var(--muted);font-size:11.5px">${sub}</small>
@@ -806,12 +988,14 @@
     const Q = `<img class="ai" src="assets/kit/n-qris.png" alt="">`;
     const m = {
       R: [["Jajan pakai QRIS di kantin", "1 dari 1 hari ini", "+5", true, Q], ["Nabung Rp1.000 untuk stempel", "Misi 26 Hari", "+5", S.stampToday, gi("teal", "26")], ["Tonton Kelas 30 Detik", "Episode baru", "+10", false, gi("pink", "play")]],
-      U: [["Bayar sewa lewat aplikasi", "Sudah 1 Des", "+110", true, gi("red", "house")], ["Top-up e-wallet", "Kampus Pass butuh 6 transaksi", "+10", true, asset("m-lifestyle")], ["Tonton episode 4", "Dari Sewa ke Rumah", "+20", false, gi("blue", "play")]],
+      U: [["Bayar sewa lewat aplikasi", "Sudah 1 Des", "+110", true, gi("red", "house")], ["Top-up e-wallet", "Kampus Pass butuh 6 transaksi", "+10", true, gi("teal", "wallet")], ["Tonton episode 4", "Dari Sewa ke Rumah", "+20", false, gi("blue", "play")]],
       M: [["Bayar QRIS 3 kali minggu ini", "2 dari 3", "+30", false, Q], ["Setoran Dana Siap Akad", "Otomatis 26 Des", "+60", true, gi("purple", "key")], ["Bayar tagihan listrik", "Jatuh tempo 20 Des", "+22", false, asset("m-pembayaran")]],
-      A: [["Lengkapi Cek Siap KPR", "5 dari 6", "+100", false, gi("pink", "check")], ["Bayar QRIS 3 kali minggu ini", "3 dari 3", "+30", true, Q], ["Ikut kelas Rumah Bareng Komunitas", "Sabtu, 10.00", "+50", false, gi("blue", "play")]],
-      H: [["Bayar dua tagihan rumah", "Rumah Saya 90 Hari", "+40", true, asset("m-pembayaran")], ["Belanja di warung komplek pakai QRIS", "2 dari 4 minggu ini", "+20", false, Q], ["Isi Bantalan Cicilan", "Target 3x cicilan", "+30", false, gi("amber", "house")]]
+      A: [["Lengkapi Cek Siap KPR", "5 dari 6", "+100", false, gi("pink", "check")], ["Bayar QRIS 3 kali minggu ini", "3 dari 3", "+30", true, Q], ["Ikut kelas Rumah Bareng Komunitas", "Sabtu, 10.00", "+50", false, gi("blue", "event")]],
+      H: [["Bayar dua tagihan rumah", "Rumah Saya 90 Hari", "+40", true, asset("m-pembayaran")], ["Belanja di warung komplek pakai QRIS", "2 dari 4 minggu ini", "+20", false, Q], ["Isi Bantalan Cicilan", "Target 3x cicilan", "+30", false, gi("teal", "shield")]]
     }[k];
-    return m.map(([t, s, p, d, ic]) => `<div class="mission${d ? " done" : ""}">${ic}<span><b>${t}</b><small>${s}</small></span><span class="pts">${d ? "Selesai" : p}</span></div>`).join("");
+    const goFor = t => /QRIS/.test(t) ? "qris" : /tagihan/i.test(t) ? (k === "H" ? "rumahsaya" : "tagihan") : /stempel/.test(t) ? "misi26" : /Kelas|episode/.test(t) ? (k === "R" ? "misi26" : "sewa") : /sewa/.test(t) ? "sewa" : /Top-up/.test(t) ? "beli" : /Dana Siap Akad/.test(t) ? "siapkpr" : /Cek Siap/.test(t) ? "ceksiap" : /Bantalan/.test(t) ? "rumahsaya" : "";
+    return m.map(([t, s, p, d, ic]) => { const g = goFor(t);
+      return `<${g ? `button data-go="${g}"${g === "beli" ? ' data-tab="ewallet"' : ""}` : "div"} class="mission${d ? " done" : ""}">${ic}<span><b>${t}</b><small>${s}</small></span><span class="pts">${d ? "Selesai" : p}</span></${g ? "button" : "div"}>`; }).join("");
   }
 
   function greet() {
@@ -829,6 +1013,72 @@
     const dana = subsidi ? harga * 0.05 : harga * 0.14;
     return {cicilan, lo: harga * 0.9, hi: harga * 1.1, subsidi, dana};
   }
+
+  /* ---------- data simulasi ---------- */
+  const TF_TO = [["Ibu", "Bank lain · 0000 1111 2222 (contoh)"], ["Dinda Maharani", "balé · 0000 3333 4444 (contoh)"], ["Pak Harun, pemilik kos", "Bank lain · 0000 5555 6666 (contoh)"]];
+  const BELI = {
+    pulsa: [["Pulsa 25 rb", 26500], ["Pulsa 50 rb", 51000], ["Pulsa 100 rb", 100500]],
+    data: [["Paket 10 GB · 30 hari", 55000], ["Paket 25 GB · 30 hari", 99000], ["Paket 50 GB · 30 hari", 149000]],
+    ewallet: [["Top-up Rp50.000", 51000], ["Top-up Rp100.000", 101000], ["Top-up Rp250.000", 251000]],
+    token: [["Token Rp50.000", 52500], ["Token Rp100.000", 102500], ["Token Rp200.000", 202500]]
+  };
+  const BILLS = {
+    listrik: ["Listrik", 215000, () => gi("amber", "bolt")],
+    air: ["Air", 94000, () => gi("blue", "drop")],
+    pulsa: ["Pulsa pascabayar", 120000, () => gi("blue", "phone")],
+    internet: ["Internet dan TV", 330000, () => gi("purple", "wifi")],
+    ipl: ["Iuran lingkungan", 75000, () => gi("teal", "users")]
+  };
+  const EXTRA_AUTO = {
+    nabung: ["Nabung harian", "Rp2.000 tiap hari ke Dana Siap Akad", () => gi("teal", "26"), "siapkpr"],
+    air: ["Tagihan air", "Sekitar Rp94.000 · tanggal 20", () => gi("blue", "drop"), "tagihan"],
+    internet: ["Tagihan internet", "Sekitar Rp330.000 · tanggal 22", () => gi("purple", "wifi"), "tagihan"],
+    bantalan: ["Isi Bantalan Cicilan", "Rp200.000 · tanggal 11", () => gi("teal", "shield"), "rumahsaya"]
+  };
+  const KUIS = [
+    ["DP rumah subsidi bisa mulai berapa persen?", ["1%", "20%", "50%"], 0],
+    ["Batas aman cicilan biasanya berapa dari gaji?", ["Sekitar 30%", "70%", "Semua gaji"], 0],
+    ["Riwayat transaksi harian di bank bisa membantu apa?", ["Menunjukkan penghasilan rutin", "Tidak ada gunanya", "Menurunkan harga rumah"], 0]
+  ];
+  function kprTimeline() {
+    const steps = ["Draf tersimpan", "Verifikasi dokumen", "Appraisal rumah", "Persetujuan", "Akad"];
+    return `<b style="font-size:13.5px;color:var(--navy)">Status pengajuan KPR (simulasi)</b>
+      <div class="tl">${steps.map((t, i) => `<div class="${i === 0 ? "done" : ""}"><i></i><span>${t}</span></div>`).join("")}</div>
+      <small style="font-size:11.5px;color:var(--muted)">Rumah ${rpShort(S.kpr.harga)} · cicilan ${rp(r5(S.kpr.cicilan, 1000))} · ${S.kpr.tenor} tahun. Tidak ada data yang dikirim.</small>`;
+  }
+  function payDone({title, amount, merchant, pts = 0, mission = "", tx}) {
+    const before = S.lr;
+    S.balance -= amount; S.points += pts; if (pts) S.lr = Math.min(100, +(S.lr + 0.5).toFixed(1));
+    S.tx.unshift({t: tx || merchant, d: "Baru saja", a: -amount, p: pts});
+    S.lastPay = {title, amount, merchant, pts, lrUp: S.lr > before, mission};
+    closeSheet(); S.hist = ["home"]; go("success", {replace: true});
+  }
+  /* asisten: Gemini lewat fungsi server di situs ini; kalau belum aktif, jawaban lokal */
+  const AI_OK = /^https?:/.test(location.protocol);
+  function cekAI() {
+    S.aiReady = false;
+    if (!AI_OK) return;
+    S.aiReady = "cek";
+    fetch("api/asisten", {method: "GET"}).then(r => r.ok ? r.json() : {ready: false}).catch(() => ({ready: false}))
+      .then(j => { S.aiReady = !!(j && j.ready); if (S.route === "gajisegini") render(false, true); });
+  }
+  function ask(q) {
+    q = String(q || "").trim().slice(0, 300); if (!q) return;
+    const c = S.calc, r = hitung(c), k = S.persona;
+    S.chat.push({me: q}); const msg = {pending: true}; S.chat.push(msg);
+    render(false, true); scrollChat();
+    const lokal = () => { msg.pending = false; msg.ai = jawabLokal(q, r, c); msg.src = "Jawaban otomatis dari hitungan"; render(false, true); scrollChat(); };
+    if (S.aiReady !== true) return setTimeout(lokal, 500);
+    const context = {tahap: STAGES[k].name, umur: c.age, gaji: c.gaji, pengeluaran_rutin: c.biaya, cicilan_lain: c.lain, harga_rumah: c.harga, dp_persen: r.dp, tenor_tahun: r.tenor,
+      bunga_asumsi_persen: r.bunga * 100, jenis: r.subsidi ? "subsidi" : "komersial", cicilan_per_bulan: Math.round(r.cicilan), rasio_cicilan_persen: Math.round(r.rasio * 100),
+      harga_rumah_aman: Math.round(r.hargaMax), dana_awal: Math.round(r.danaAwal), dana_sudah_ada: Math.round(r.h.punya), saran_setoran: r.nabung, perkiraan_siap: r.siap,
+      pendapatan_rata2_riwayat: Math.round(r.h.masuk), pengeluaran_rata2_riwayat: Math.round(r.h.keluar)};
+    fetch("api/asisten", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, context})})
+      .then(res => res.ok ? res.json() : Promise.reject())
+      .then(j => { if (!j || !j.answer) return Promise.reject(); msg.pending = false; msg.ai = j.answer; msg.src = "Dijawab Gemini · cek ulang angkanya"; render(false, true); scrollChat(); })
+      .catch(lokal);
+  }
+  function scrollChat() { const b = app.querySelector(".asisten-box"); if (b && b.scrollIntoView) b.scrollIntoView({block: "center"}); }
 
   /* ---------- sheet ---------- */
   function sheet(html) {
@@ -869,13 +1119,14 @@
     semua: () => sheet(`<h3>Semua Menu</h3>
       <div class="stitle"><h3>Transaksi</h3></div>
       <div class="menu">
-        <button data-act="demo" data-t="Transfer">${asset("m-transfer")}Transfer</button>
+        <button data-go="transfer">${asset("m-transfer")}Transfer</button>
         <button data-go="tagihan">${asset("m-pembayaran")}Pembayaran</button>
-        <button data-act="demo" data-t="Pembelian">${asset("m-pembelian")}Pembelian</button>
-        <button data-act="demo" data-t="Cardless">${asset("m-cardless")}Cardless</button>
-        <button data-act="demo" data-t="Lifestyle">${asset("m-lifestyle")}Lifestyle</button>
+        <button data-go="beli" data-tab="pulsa">${asset("m-pembelian")}Pembelian</button>
+        <button data-go="beli" data-tab="ewallet">${gi("teal", "wallet")}Top-up</button>
+        <button data-act="cardless">${asset("m-cardless")}Cardless</button>
+        <button data-go="beli" data-tab="data">${asset("m-lifestyle")}Lifestyle</button>
         <button data-go="poin">${asset("m-poin")}Bale Poin</button>
-        <button data-go="aruskas">${gi("navy", "<b style='font-size:15px'>Rp</b>")}Arus Kas</button>
+        <button data-go="aruskas">${gi("navy", "flow")}Arus Kas</button>
       </div>
       <div class="stitle"><h3>RUMAH balé</h3><span class="chip st-A">Usulan tim</span></div>
       <div class="menu">
@@ -886,7 +1137,8 @@
         <button data-go="gajisegini" data-switch="A">${stageIcon("A")}Gaji Segini</button>
         <button data-go="ceksiap" data-switch="A">${stageIcon("A")}Cek Siap KPR</button>
         <button data-go="rumahsaya" data-switch="H">${stageIcon("H")}Rumah Saya</button>
-        <button data-go="poin">${gi("purple", "key")}Poin Rumah</button>
+        <button data-go="gajisegini">${gi("purple", "calc")}Kalkulator</button>
+        <button data-go="pinjaman">${gi("navy", "coin")}Pinjaman</button>
       </div>`),
     demo: el => sheet(`<h3>${esc(el.dataset.t || "Fitur")}</h3><p>Menu ini ada di aplikasi sungguhan dan tidak dibuat ulang di prototipe. Fokus prototipe ada di Langkah Rumah, Poin Rumah, Arus Kas, dan program tiap tahap.</p>${okBtn()}`),
     notif: () => sheet(`<h3>Notifikasi</h3>
@@ -907,8 +1159,85 @@
     },
     auto: el => { const k = el.dataset.k; S.auto[k] = !S.auto[k]; render(false, true); toast(S.auto[k] ? "Diatur otomatis (demo)" : "Dimatikan (demo)"); },
     tg: el => { const k = el.dataset.k; S.tagihan[k] = !S.tagihan[k]; render(false, true); toast(S.tagihan[k] ? "Tagihan diatur otomatis · dapat Poin Rumah" : "Tagihan dimatikan"); },
-    settarget: () => { const r = gajiCalc(S.gaji); S.danaTarget = Math.round(r.dana / 100000) * 100000; toast(`Target Dana Siap Akad jadi ${rpShort(S.danaTarget)}`); go("siapkpr"); },
-    ajukan: () => sheet(`<h3>Ajukan KPR</h3><p>Di aplikasi sungguhan, langkah ini membuka pengajuan KPR dengan data Cek Siap KPR terisi. Di prototipe berhenti di sini, dan tidak ada data yang dikirim.</p>${okBtn("Mengerti")}`),
+    settarget: () => { const r = hitung(S.calc); S.danaTarget = Math.max(1000000, r5(r.danaAwal, 100000)); toast(`Target Dana Siap Akad jadi ${rpShort(S.danaTarget)}`); go(S.persona === "H" ? "rumahsaya" : "siapkpr"); },
+    ajukan: () => { const c = S.calc, r = hitung(c);
+      sheet(`<h3>Ajukan KPR · 1 dari 2</h3><p>Data ini diambil dari Kalkulator Rumah dan Cek Siap KPR.</p>
+        <div class="card flat"><div class="kv"><span>Harga rumah</span><b>${rpShort(c.harga)}</b></div><div class="kv"><span>DP</span><b>${r.dp}% · ${rpShort(c.harga * r.dp / 100)}</b></div>
+        <div class="kv"><span>Tenor</span><b>${r.tenor} tahun</b></div><div class="kv"><span>Cicilan</span><b>${rp(r5(r.cicilan, 1000))}</b></div><div class="kv"><span>Status kalkulator</span><b>${r.status[0]}</b></div></div>
+        <div style="display:flex;gap:10px;margin-top:14px"><button class="btn btn-line" data-go="gajisegini">Ubah</button><button class="btn btn-primary" data-act="ajukan2">Lanjut</button></div>`); },
+    ajukan2: () => sheet(`<h3>Ajukan KPR · 2 dari 2</h3><p>Dokumen yang di aplikasi sungguhan bisa terisi dari data balé:</p>
+      ${["Riwayat gaji masuk 12 bulan", "Riwayat transaksi harian", "Saldo Dana Siap Akad", "Hasil Cek Siap KPR"].map(t => `<div class="check"><span class="ck ok">✓</span><span><b>${t}</b><small>Terisi otomatis (contoh)</small></span></div>`).join("")}
+      <div class="check"><span class="ck half">!</span><span><b>KTP dan NPWP</b><small>Diunggah nasabah di aplikasi sungguhan. Prototipe tidak meminta dokumen.</small></span></div>
+      <button class="btn btn-primary" style="margin-top:14px" data-act="ajukan3">Simpan draf pengajuan</button>`),
+    ajukan3: () => { const r = hitung(S.calc); S.kpr = {harga: S.calc.harga, cicilan: r.cicilan, tenor: r.tenor}; closeSheet(); render(false, true); toast("Draf pengajuan tersimpan di prototipe (simulasi)"); },
+    cset: el => { const f = el.dataset.f; S.calc[f] = +el.dataset.v; if (f === "harga" && S.calc.harga > 185000000 && S.calc.dp < 5) S.calc.dp = 5; render(false, true); },
+    "calc-reset": () => { S.calc = calcDefaults(S.persona); render(false, true); toast("Diisi ulang dari riwayat transaksi"); },
+    ask: el => ask(el.dataset.q),
+    "ask-free": () => { const i = document.getElementById("askq"); if (i) ask(i.value); },
+    "tf-to": el => { S.tf.to = +el.dataset.i; render(false, true); },
+    "tf-amt": el => { S.tf.amt = +el.dataset.v; render(false, true); },
+    "tf-confirm": () => { const t = TF_TO[S.tf.to];
+      if (S.tf.amt > S.balance) return toast("Saldo contoh tidak cukup");
+      sheet(`<h3>Konfirmasi transfer</h3><div class="card flat"><div class="kv"><span>Ke</span><b>${t[0]}</b></div><div class="kv"><span>Rekening</span><b>${t[1]}</b></div><div class="kv"><span>Jumlah</span><b>${rp(S.tf.amt)}</b></div><div class="kv"><span>Biaya</span><b>Rp0 (contoh)</b></div></div>
+        <p style="font-size:12px">Simulasi. Tidak ada PIN dan tidak ada uang yang berpindah.</p><button class="btn btn-primary" style="margin-top:14px" data-act="tf-send">Kirim ${rp(S.tf.amt)}</button>`); },
+    "tf-send": () => { const t = TF_TO[S.tf.to]; payDone({title: "Transfer berhasil", amount: S.tf.amt, merchant: t[0], tx: "Transfer ke " + t[0]}); },
+    "beli-tab": el => { S.beliTab = el.dataset.v; render(false, true); },
+    "beli-pick": el => { const [t, a] = BELI[S.beliTab][+el.dataset.i];
+      sheet(`<h3>Konfirmasi pembelian</h3><div class="card flat"><div class="kv"><span>Produk</span><b>${t}</b></div><div class="kv"><span>Harga</span><b>${rp(a)}</b></div><div class="kv"><span>Poin Rumah</span><b style="color:var(--green)">+${Math.round(a / 10000)} poin</b></div></div>
+        <p style="font-size:12px">Simulasi. Tidak ada PIN dan tidak ada uang yang berpindah.</p><button class="btn btn-primary" style="margin-top:14px" data-act="beli-pay" data-i="${el.dataset.i}">Bayar ${rp(a)}</button>`); },
+    "beli-pay": el => { const [t, a] = BELI[S.beliTab][+el.dataset.i]; payDone({title: "Pembelian berhasil", amount: a, merchant: t, pts: Math.round(a / 10000), mission: S.beliTab === "ewallet" && S.persona === "U" ? "Kampus Pass +1 transaksi" : ""}); },
+    bill: el => { const key = el.dataset.k, b = BILLS[key], a = S.persona === "H" && key === "listrik" ? 312000 : b[1];
+      sheet(`<h3>Bayar ${b[0]}</h3><div class="card flat"><div class="kv"><span>ID pelanggan</span><b>0000 1234 5678 (contoh)</b></div><div class="kv"><span>Tagihan Desember</span><b>${rp(a)}</b></div><div class="kv"><span>Poin Rumah</span><b style="color:var(--green)">+${Math.round(a / 10000)} poin</b></div></div>
+        <p style="font-size:12px">Simulasi. Tidak ada PIN dan tidak ada uang yang berpindah.</p><button class="btn btn-primary" style="margin-top:14px" data-act="bill-pay" data-k="${key}" data-a="${a}">Bayar ${rp(a)}</button>`); },
+    "bill-pay": el => { const b = BILLS[el.dataset.k], a = +el.dataset.a; payDone({title: "Tagihan terbayar", amount: a, merchant: b[0], pts: Math.round(a / 10000), mission: S.persona === "H" ? "Rumah Saya 90 Hari +1" : "Tagihan bulan ini beres", tx: "Tagihan " + b[0].toLowerCase()}); },
+    paysewa: () => sheet(`<h3>Bayar sewa hunian</h3><div class="card flat"><div class="kv"><span>Ke</span><b>Pak Harun, pemilik kos</b></div><div class="kv"><span>Sewa Januari</span><b>${rp(S.sewa)}</b></div><div class="kv"><span>Poin Rumah</span><b style="color:var(--green)">+${Math.round(S.sewa / 10000)} poin</b></div></div>
+      <p style="font-size:12px">Riwayat bayar sewa ikut jadi bukti kemampuan bayar saat nanti mengajukan KPR. Simulasi, tidak ada uang yang berpindah.</p><button class="btn btn-primary" style="margin-top:14px" data-act="sewa-pay">Bayar ${rp(S.sewa)}</button>`),
+    "sewa-pay": () => payDone({title: "Sewa terbayar", amount: S.sewa, merchant: "Pak Harun, pemilik kos", pts: Math.round(S.sewa / 10000), mission: "Riwayat sewa +1 bulan", tx: "Bayar sewa hunian"}),
+    atur: () => sheet(`<h3>Kartu pertama di beranda</h3><p>Pilih kartu yang tampil paling depan.</p>
+      ${["Saldo Rekening Utama", "Program tahapmu", "Langkah Rumah"].map((t, i) => `<button class="row-btn pick${S.card === i ? " on" : ""}" data-act="atur-set" data-i="${i}"><span><b>${t}</b></span><span class="radio"></span></button>`).join("")}`),
+    "atur-set": el => { S.card = +el.dataset.i; closeSheet(); render(false, true); },
+    addauto: () => sheet(`<h3>Tambah Transaksi Otomatis</h3><p>Atur sekali, jalan sendiri tiap bulan. Tiap transaksi otomatis menambah Poin Rumah.</p>
+      ${Object.entries(EXTRA_AUTO).map(([key, x]) => `<div class="row-btn">${x[2]()}<span><b>${x[0]}</b><small>${x[1]}</small></span><button class="toggle${S.extra[key] ? " on" : ""}" data-act="extra" data-k="${key}" aria-label="${x[0]}" aria-pressed="${!!S.extra[key]}"></button></div>`).join("")}${okBtn("Selesai")}`),
+    extra: el => { const key = el.dataset.k; S.extra[key] = !S.extra[key]; ACTS.addauto(); render(false, true); toast(S.extra[key] ? "Ditambahkan ke Transaksi BulananKu" : "Dihapus dari Transaksi BulananKu"); },
+    pickmonth: () => sheet(`<h3>Pilih ${S.ak.mode === "tanggal" ? "minggu di bulan" : "bulan"}</h3><div class="chips" style="margin-top:12px">${MONTHS.map((m, i) => `<button class="chipbtn${S.ak.m === i ? " on" : ""}" data-act="akmon" data-v="${i}">${m} 2026</button>`).join("")}</div>`),
+    akmon: el => { S.ak.m = +el.dataset.v; S.ak.sisih = false; closeSheet(); render(false, true); },
+    pickacct: () => { const k = S.persona;
+      sheet(`<h3>Pilih rekening</h3>
+        <div class="row-btn pick on">${avatar(k, 36)}<span><b>Tabungan utama</b><small>${PERSONAS[k].acct} · ${rp(S.balance)}</small></span><span class="radio"></span></div>
+        ${k === "M" || k === "A" ? `<div class="row-btn">${gi("purple", "key")}<span><b>Dana Siap Akad</b><small>Rekening terpisah · ${rp(S.dana)}</small></span></div>` : ""}
+        ${k === "H" ? `<div class="row-btn">${gi("teal", "shield")}<span><b>Bantalan Cicilan</b><small>Rekening terpisah · ${rp(S.bantalan)}</small></span></div>` : ""}
+        <p class="muted-s" style="margin-top:10px">Arus Kas di prototipe membaca rekening utama. Semua nomor adalah contoh.</p>${okBtn()}`); },
+    invite: () => sheet(`<h3>Ajak teman Misi Bareng</h3><p>Salin pesan ini dan kirim sendiri lewat chat. Prototipe tidak mengirim apa pun.</p>
+      <div class="card flat" style="font-size:13px;line-height:1.5">Yuk ikut Misi 26 Hari di balé! Nabung mulai Rp1.000 sehari, kalau kita bertiga tembus 13 stempel semua dapat bonus kuota. (pesan contoh)</div>
+      <button class="btn btn-primary" style="margin-top:14px" data-act="invite-copy">Salin pesan</button>`),
+    "invite-copy": () => { try { navigator.clipboard.writeText("Yuk ikut Misi 26 Hari di balé! Nabung mulai Rp1.000 sehari, kalau kita bertiga tembus 13 stempel semua dapat bonus kuota."); } catch (e) {}
+      if (!S.friends.some(f => f[0] === "Dinda")) S.friends.push(["Dinda", 0]); closeSheet(); render(false, true); toast("Pesan disalin · Dinda masuk tim Misi Bareng (contoh)"); },
+    kuis: () => { S.quiz = {i: 0, score: 0}; ACTS.kuisq(); },
+    kuisq: () => { const q = KUIS[S.quiz.i];
+      sheet(`<h3>Kuis Rumah · ${S.quiz.i + 1} dari ${KUIS.length}</h3><p style="font-size:14px;color:var(--navy);font-weight:600">${q[0]}</p>
+        ${q[1].map((o, j) => `<button class="row-btn pick" data-act="kuisa" data-j="${j}"><span><b>${o}</b></span><span class="radio"></span></button>`).join("")}`); },
+    kuisa: el => { const q = KUIS[S.quiz.i], ok = +el.dataset.j === q[2];
+      if (ok) { S.quiz.score++; S.points += 10; }
+      toast(ok ? "Benar · +10 Poin Rumah" : `Kurang tepat. Jawabannya: ${q[1][q[2]]}`);
+      S.quiz.i++;
+      if (S.quiz.i < KUIS.length) return ACTS.kuisq();
+      sheet(`<h3>Kuis selesai</h3><p>Benar ${S.quiz.score} dari ${KUIS.length}. Kamu dapat ${S.quiz.score * 10} Poin Rumah.</p>${okBtn("Mantap")}`); render(false, true); },
+    kelas: el => { const i = +el.dataset.i;
+      if (S.kelas[i]) return toast("Video ini sudah kamu tonton");
+      sheet(`<h3>Kelas Rumah 30 Detik</h3><div class="vid"><div class="vid-bar"><i></i></div><span>${G.play}</span></div><p>Memutar video contoh...</p>`);
+      setTimeout(() => { if (!sheetRoot.querySelector(".vid")) return; S.kelas[i] = true; S.points += 10; closeSheet(); render(false, true); toast("Video selesai · +10 Poin Rumah"); }, 2600); },
+    layanan: () => sheet(`<h3>Layanan rumah</h3><p>Mitra contoh untuk urusan rumah baru.</p>
+      ${[["Perbaikan ringan", "Tukang mitra · mulai Rp150.000", "wrench"], ["Kebersihan rumah", "Jasa mitra · mulai Rp120.000", "star"], ["Asuransi rumah", "Perlindungan kebakaran · info produk", "shield"]].map(([t, d, g], i) => `<button class="row-btn" data-act="layanan-set" data-t="${t}">${gi(["blue", "pink", "navy"][i], g)}<span><b>${t}</b><small>${d}</small></span>${I.chev}</button>`).join("")}`),
+    "layanan-set": el => { closeSheet(); toast(`${el.dataset.t}: jadwal contoh Sabtu 10.00 (simulasi)`); },
+    cardless: () => sheet(`<h3>Tarik tunai tanpa kartu</h3><p>Pilih nominal, lalu kode dibuat untuk dipakai di ATM.</p>
+      <div class="chips">${[100000, 300000, 500000].map(v => `<button class="chipbtn" data-act="cardless-go" data-v="${v}">${rpShort(v)}</button>`).join("")}</div>`),
+    "cardless-go": el => sheet(`<h3>Kode tarik tunai</h3><div class="card flat" style="text-align:center"><small>Nominal ${rp(+el.dataset.v)}</small><div class="big-num" style="color:var(--navy);letter-spacing:.2em;margin-top:6px">0000 00</div><small>Kode contoh, tidak bisa dipakai di ATM</small></div>${okBtn()}`),
+    info: el => { const t = {
+        subsidi: ["KPR subsidi", "Untuk rumah pertama dengan harga dan penghasilan di bawah batas pemerintah. Di prototipe, batasnya diasumsikan rumah sampai Rp185 jt dan gaji sampai Rp8 jt, bunga tetap 5%, DP mulai 1%. Syarat resminya dicek saat pengajuan."],
+        komersial: ["KPR komersial", "Untuk rumah di atas batas subsidi. Di prototipe diasumsikan bunga 8% dan DP minimal 5%. Angka resmi mengikuti penawaran saat pengajuan."],
+        pinjam: ["balé pinjam", "Pinjaman multiguna yang ada di aplikasi balé sungguhan. Alurnya tidak dibuat ulang di prototipe ini."]
+      }[el.dataset.k];
+      sheet(`<h3>${t[0]}</h3><p>${t[1]}</p><div style="display:flex;gap:10px;margin-top:14px"><button class="btn btn-line" data-act="close-sheet">Tutup</button><button class="btn btn-primary" data-go="gajisegini">Hitung di kalkulator</button></div>`); },
     tukar: () => {
       if (S.points < 100) return toast("Minimal 100 poin untuk ditukar");
       const v = S.points * 1.2; S.dana += v; S.tx.unshift({t: "Tukar Poin Rumah ke Dana Siap Akad", d: "Baru saja", a: v, p: 0});
@@ -918,7 +1247,7 @@
     about: () => sheet(`<h3>Tentang prototipe ini</h3>
       <p>Prototipe yang bisa diklik untuk RUMAH balé, konsep fitur di dalam aplikasi balé by BTN, dengan program Rintis, Upgrade, Menabung, Akad, Huni, dan Harian Jadi Rumah. Dibuat tim peserta 23rd MIST IMCC FEB UI sebagai bahan paper.</p>
       <p>Tata letak dan warna mengikuti aplikasi balé, memakai aset ikon yang dibagikan ke peserta. Ini tetap prototipe konsep, bukan aplikasi resmi BTN. Semua nama, saldo, rekening, dan angka adalah contoh. Program dan angka berstatus usulan tim.</p>
-      <p>Prototipe tidak meminta atau menyimpan data apa pun, tidak memakai kamera, dan tidak terhubung ke server.</p>${okBtn("Tutup")}`),
+      <p>Prototipe tidak meminta data pribadi, tidak memakai kamera, dan tidak terhubung ke rekening mana pun. Satu-satunya yang dikirim keluar adalah pertanyaan dan angka simulasi di asisten Kalkulator Rumah, ke Gemini (Google), bila asisten aktif.</p>${okBtn("Tutup")}`),
     scan: () => {
       const merchants = {R: ["Kantin Bu Tini", 12000], U: ["Fotokopi Pojok Kampus", 9500], M: ["Nasi Uduk Mas Ari", 23000], A: ["Kopi Teman Siang", 28000], H: ["Warung komplek Bu Sri", 46000]};
       const [m, a] = merchants[S.persona];
@@ -947,16 +1276,24 @@
       loadPersona(t.dataset.switch); S.pick = t.dataset.switch;
       toast(`Pratinjau tahap ${STAGES[t.dataset.switch].name} sebagai ${PERSONAS[t.dataset.switch].first}`);
     }
+    if (t.dataset.tab) S.beliTab = t.dataset.tab;
     if (t.dataset.go) return go(t.dataset.go);
     const fn = ACTS[t.dataset.act]; if (fn) fn(t);
   });
   document.addEventListener("input", e => {
     const t = e.target; if (!t.dataset || !t.dataset.input) return;
-    S[t.dataset.input] = +t.value;
+    const path = t.dataset.input.split(".");
+    if (path.length === 2) S[path[0]][path[1]] = +t.value; else S[path[0]] = +t.value;
+    if (path[0] === "calc" && path[1] === "harga" && S.calc.harga > 185000000 && S.calc.dp < 5) S.calc.dp = 5;
     render(false, true);
     const again = app.querySelector(`[data-input="${t.dataset.input}"]`); if (again) again.focus();
   });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeSheet();
+    if (e.key === "Enter" && e.target.id === "askq") ask(e.target.value);
+  });
+  window.RUMAH = {go: r => go(r), route: () => S.route, persona: () => S.persona, loggedIn: () => !["splash", "onb", "landing"].includes(S.route)};
 
+  loadPersona("M");
   render();
 })();

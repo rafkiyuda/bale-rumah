@@ -1151,11 +1151,10 @@
         <i class="rm-cloud" aria-hidden="true"></i><i class="rm-cloud b" aria-hidden="true"></i>
         ${deco}${coin}${fx}
         ${locked ? `<div class="rm-lockov"><span>${G.lock}</span><b>${RM_NAMES[view][0].toUpperCase() + RM_NAMES[view].slice(1)}</b><small>Terbuka di stempel ke-${(view - 1) * 5 + 1}. ${(view - 1) * 5 + 1 - n} stempel lagi.</small></div>` : ""}
-      </div>
+      </div></div>
       <button class="rm-arr l" data-act="rm-step" data-d="-1" aria-label="Tahap sebelumnya"${view <= 0 ? " disabled" : ""}>${I.back}</button>
       <button class="rm-arr r" data-act="rm-step" data-d="1" aria-label="Tahap berikutnya"${view >= 5 ? " disabled" : ""}>${I.back}</button>
-      ${S.rmPanned ? "" : `<span class="rm-hint">Geser gambarnya ke kiri dan kanan</span>`}
-    </div>`;
+      ${S.rmPanned ? "" : `<span class="rm-hint">Geser gambarnya ke kiri dan kanan</span>`}`;
   }
   function initRm() {
     const sc = app.querySelector(".rm-scene"); if (!sc) return;
@@ -1164,7 +1163,7 @@
     let down = null, moved = false;
     sc.addEventListener("scroll", () => {
       S.rmPan = sc.scrollLeft;
-      if (!S.rmPanned && Math.abs(sc.scrollLeft - max() / 2) > 12) { S.rmPanned = true; const h = sc.querySelector(".rm-hint"); if (h) h.classList.add("gone"); }
+      if (!S.rmPanned && Math.abs(sc.scrollLeft - max() / 2) > 12) { S.rmPanned = true; const h = app.querySelector(".rm-hint"); if (h) h.classList.add("gone"); }
     }, {passive: true});
     sc.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = {x: e.clientX, l: sc.scrollLeft}; moved = false; });
     sc.addEventListener("pointermove", e => {
